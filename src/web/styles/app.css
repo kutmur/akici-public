@@ -1,0 +1,117 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme {
+  --color-ink: var(--ink-0);
+  --color-surface: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-bone: var(--bone);
+  --color-muted: var(--muted);
+  --color-hairline: var(--hairline);
+  --color-ember: var(--ember);
+  --color-tide: var(--tide);
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Schibsted Grotesk Variable", "Helvetica Neue", sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, monospace;
+  --radius-composer: 28px;
+  --radius-card: 20px;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ink-0);
+  color: var(--bone);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
+}
+
+.akici-app *,
+.akici-app *::before,
+.akici-app *::after {
+  transition-property: background-color, border-color, color, fill, stroke, opacity;
+  transition-duration: 300ms;
+  transition-timing-function: ease;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+.font-mono,
+.num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible:not(textarea):not(input) {
+  outline: 2px solid var(--ember);
+  outline-offset: 2px;
+}
+::selection {
+  background: color-mix(in srgb, var(--ember) 35%, transparent);
+}
+
+.glass {
+  position: relative;
+  isolation: isolate;
+  background: var(--glass-fill);
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  box-shadow: inset 0 1px 18px -6px var(--glass-inner);
+  border-radius: var(--glass-radius, var(--radius-card));
+}
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(to bottom, var(--glass-top), var(--glass-bottom) 55%, var(--glass-bottom));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+  z-index: 1;
+}
+.glass::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--glass-spec), transparent);
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tooltip-content {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--bone);
+  border: 1px solid var(--hairline);
+  z-index: 60;
+}

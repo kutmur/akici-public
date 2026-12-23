@@ -1,0 +1,41 @@
+<!-- model: unknown | date: 2026-12-08 | source: out/work/jobs explainer.xml (post-normalization) -->
+<item anchor="giris" title="Galatasaray Stoper Arayisi" text="Abdulkerim Bardakci'nin yerine sol stoper rotasyonuna aday oyuncularin analizi."/>
+<say lang="tr-TR" title="Galatasaray Stoper Arayisi" text="[Galatasaray'in savunma hattini guclendirmek icin](#giris) Abdulkerim Bardakci'nin yerine oynayabilecek sol stoper adaylarini inceliyoruz."/>
+<item layout="cards" anchor="adaylar" title="Onerilen 3 Sol Stoper" text="Fiziksel ozellikleri ve oyun kurulumuna katkilariyla one cikan isimler.">
+<item anchor="oyuncu-1" title="Mario Hermoso" text="Serbest statude, oyun kurma becerisi yuksek ve deneyimli sol stoper."/>
+<item anchor="oyuncu-2" title="Oumar Solet" text="Atletik yapisi ve hizli kontra atak savunmasindaki basarisiyla taniniyor."/>
+<item anchor="oyuncu-3" title="Facundo Medina" text="Lens formasi giyen, sert savunmasi ve pas kalitesiyle dikkat ceken oyuncu."/>
+</item>
+<say lang="tr-TR" title="Onerilen 3 Sol Stoper" text="[Savunma hattimiz icin uc guclu adayimiz var](#adaylar). [Birinci adayimiz oyun kurulumundaki ustaligiyla Mario Hermoso](#oyuncu-1). [Ikinci olarak yuksek atletizmiyle Oumar Solet](#oyuncu-2). [Ucuncu adayimiz ise sert savunmasiyla Facundo Medina](#oyuncu-3)."/>
+<item type="scene" anchor="karsilastirma" title="Stoper Analiz Matrisi" text="Oyuncularin hizi, pas kalitesi ve savunma disiplini karsilastirmasi.">
+<item anchor="hiz" title="Hiz"/>
+<item anchor="pas" title="Pas"/>
+<item anchor="savunma" title="Savunma"/>
+<![CDATA[
+<div data-composition-id="karsilastirma" data-width="960" data-height="540" style="background:var(--stage); color:var(--ink);">
+  <div class="bar" id="bar1" style="position:absolute; left:100px; top:100px; width:50px; height:0; background:var(--sa);"></div>
+  <div class="bar" id="bar2" style="position:absolute; left:200px; top:100px; width:50px; height:0; background:var(--sa);"></div>
+  <div class="bar" id="bar3" style="position:absolute; left:300px; top:100px; width:50px; height:0; background:var(--sa);"></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.addLabel("hiz");
+tl.to("#bar1", { height: 300, duration: 1 });
+tl.addLabel("pas");
+tl.to("#bar2", { height: 250, duration: 1 });
+tl.addLabel("savunma");
+tl.to("#bar3", { height: 350, duration: 1 });
+window.__timelines["karsilastirma"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Stoper Analiz Matrisi" text="[Oyuncularin temel ozelliklerini grafiksel olarak goruyoruz](#karsilastirma). [Hiz ozelligi icin ilk cubuk yukseliyor](#hiz). [Ardindan pas kalitesi verileri guncelleniyor](#pas). [Son olarak savunma disiplinleri analiz ediliyor](#savunma)."/>
+<item type="code" anchor="transfer-kodu" title="Transfer Veri Yapisi" text="Secilen oyuncunun sozlesme detaylarini temsil eden veri yapisi." language="javascript" filename="stoper.js"><![CDATA[
+const stoper = {
+  isim: "Mario Hermoso",
+  mevki: "Sol Stoper",
+  durum: "Serbest"
+};
+]]></item>
+<say lang="tr-TR" title="Transfer Veri Yapisi" text="[Secilen oyuncunun teknik detaylari](#transfer-kodu) [bu veri yapisinda](#transfer-kodu:L1 'const stoper') [tanimlanmis durumda](#transfer-kodu)."/>
+<followup prompt="Hangi stoperin oyun kurulumu Galatasaray'a daha uygun?"/>
+<followup prompt="Bu oyuncularin maliyet karsilastirmasini yapar misin?"/>

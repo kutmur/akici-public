@@ -1,0 +1,39 @@
+<!-- model: unknown | date: 2026-12-07 | source: out/work/jobs explainer.xml (post-normalization) -->
+<item anchor="intro" title="Güneş Sistemi Nasıl Çalışır?" text="Sekiz gezegen, tek bir yıldızın çekim gücüyle birlikte hareket eder."></item>
+<say lang="tr-TR" title="Güneş Sistemi Nasıl Çalışır?" text="[Güneş Sistemi](#intro) tek bir yıldızın etrafında dönen gezegenlerden oluşur. Şimdi bu düzeni üç adımda inceleyelim."/>
+
+<item layout="cards" anchor="parcalar" title="Sistemin Üç Parçası" text="Her parça düzenin ayrı bir yönünü açıklar.">
+<item anchor="p-gunes" title="Güneş" text="Sistemin merkezindeki yıldız ışık ve ısı verir."/>
+<item anchor="p-gezegen" title="Gezegenler" text="Sekiz gezegen Güneş'in etrafında döner."/>
+<item anchor="p-cekim" title="Çekim Gücü" text="Çekim gücü her şeyi yörüngesinde tutar."/>
+</item>
+<say lang="tr-TR" title="Sistemin Üç Parçası" text="[Sistemin üç parçası](#parcalar) vardır. [Güneş](#p-gunes) ışık ve ısı verir, [gezegenler](#p-gezegen) onun etrafında döner, [çekim gücü](#p-cekim) ise hepsini yörüngesinde tutar."/>
+
+<item type="scene" anchor="yorunge" title="Yörünge Hareketi" text="Gezegen Güneş'in etrafında düzenli bir yol izler.">
+<item anchor="y-gunes" title="Güneş belirir"/>
+<item anchor="y-gezegen" title="Gezegen döner"/>
+<![CDATA[
+<div data-composition-id="yorunge" data-width="960" data-height="540">
+  <div class="yol"></div>
+  <div class="gunes"></div>
+  <div class="gezegen"></div>
+</div>
+<style>
+.yol { position: absolute; left: 330px; top: 120px; width: 300px; height: 300px; border: 2px dashed var(--line); border-radius: 50%; }
+.gunes { position: absolute; left: 450px; top: 240px; width: 60px; height: 60px; border-radius: 50%; background: var(--cue); }
+.gezegen { position: absolute; left: 618px; top: 255px; width: 30px; height: 30px; border-radius: 50%; background: var(--sa); }
+</style>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.addLabel("y-gunes");
+tl.from(".gunes", { scale: 0, duration: 0.8, ease: "back.out(1.7)" });
+tl.addLabel("y-gezegen");
+tl.from(".gezegen", { opacity: 0, duration: 0.5 });
+tl.to(".gezegen", { x: -150, y: -150, duration: 1.2, ease: "power1.inOut" });
+window.__timelines["yorunge"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Yörünge Hareketi" text="[Yörüngeyi](#yorunge) izleyelim. Önce [Güneş ortaya çıkar](#y-gunes), ardından [gezegen kendi yolunda ilerlemeye başlar](#y-gezegen)."/>
+
+<followup prompt="Gezegenler neden Güneş'e düşmez?"/>
+<followup prompt="Güneş Sistemi'nin sınırı nerede?"/>

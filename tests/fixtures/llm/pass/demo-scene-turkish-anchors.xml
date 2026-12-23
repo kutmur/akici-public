@@ -1,0 +1,24 @@
+<!-- model: hand-reconstructed | date: 2026-12-08 | source: demo failure, scene with Turkish anchors and stage directions -->
+<item anchor="giris" title="Grafik" text="Bir grafik sahnesi."></item>
+<say lang="tr-TR" title="Grafik" text="[Grafik sahnesi](#giris) başlıyor."/>
+
+<item type="scene" anchor="grafik-sahnesi" title="Büyüme Grafiği" text="Yıllara göre büyüme.">
+<item anchor="çubuk-bir" title="Birinci Yıl"/>
+<item anchor="çubuk-iki" title="İkinci Yıl"/>
+<![CDATA[
+<div data-composition-id="grafik-sahnesi" data-width="960" data-height="540" style="position:relative;width:960px;height:540px;color:var(--sa)">
+  <div id="b1" style="position:absolute;left:120px;top:300px;width:120px;height:120px;background:var(--sa);transform-origin:bottom"></div>
+  <div id="b2" style="position:absolute;left:380px;top:200px;width:120px;height:220px;background:var(--sa);transform-origin:bottom"></div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.addLabel("çubuk-bir", 0).from("#b1", { scaleY: 0, duration: 1 }, 0);
+tl.addLabel("çubuk-iki", 2).from("#b2", { scaleY: 0, duration: 1 }, 2);
+window.__timelines["grafik-sahnesi"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Büyüme Grafiği" text="[Büyüme grafiği](#grafik-sahnesi). [Ekranda grafik belirir] Önce [birinci yıl](#çubuk-bir) görünür. [Çubuk yükselir] Sonra [ikinci yıl](#çubuk-iki) gelir."/>
+
+<followup prompt="Büyüme nasıl hesaplanır?"/>
+<followup prompt="Başka grafik türleri nelerdir?"/>

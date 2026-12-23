@@ -1,0 +1,154 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FAKE_VENDORS: "1"
+      CI: "true"
+      TEST_DATABASE_URL: postgres://akici:akici@localhost:5432/akici
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: akici
+          POSTGRES_PASSWORD: akici
+          POSTGRES_DB: akici
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U akici -d akici"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Checkout
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          format=sha1
+          if [ "$GITHUB_REPOSITORY" = "kutmur/akici" ]; then format=sha256; fi
+          git init --object-format="$format" .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" fetch --no-tags --depth=1 origin "${GITHUB_REF}"
+          git checkout --detach FETCH_HEAD
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Format check
+        run: npm run format:check
+      - name: ASCII check
+        run: npm run check:ascii
+      - name: Unit tests (real Postgres)
+        run: npm test -- --reporter=default --reporter=json --outputFile.json="$RUNNER_TEMP/vitest.json"
+      - name: Fail on skipped unit tests
+        run: |
+          node -e '
+          const r = JSON.parse(require("fs").readFileSync(process.env.RUNNER_TEMP + "/vitest.json", "utf8"));
+          const n = (r.numPendingTests || 0) + (r.numTodoTests || 0);
+          console.log("total=" + r.numTotalTests + " passed=" + r.numPassedTests + " pending=" + r.numPendingTests + " todo=" + r.numTodoTests);
+          if (r.numTotalTests === 0 || n > 0) { console.error("skipped or todo tests are not allowed: " + n); process.exit(1); }
+          '
+
+  slow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FAKE_VENDORS: "1"
+      CI: "true"
+      PGURL: postgres://akici:akici@localhost:5432/akici
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: akici
+          POSTGRES_PASSWORD: akici
+          POSTGRES_DB: akici
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U akici -d akici"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Checkout
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          format=sha1
+          if [ "$GITHUB_REPOSITORY" = "kutmur/akici" ]; then format=sha256; fi
+          git init --object-format="$format" .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" fetch --no-tags --depth=1 origin "${GITHUB_REF}"
+          git checkout --detach FETCH_HEAD
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies (includes ffmpeg-static binary)
+        run: npm ci
+      - name: Resolve Playwright version
+        id: pw
+        run: echo "version=$(node -p "require('./node_modules/@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Cache Playwright browsers
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ steps.pw.outputs.version }}
+      - name: Install Chrome for Playwright (skipped if preinstalled)
+        run: command -v google-chrome >/dev/null 2>&1 || npx playwright install --with-deps chrome
+      - name: Build
+        run: npm run build
+      - name: Migrate (release-phase command) against Postgres
+        run: DATABASE_URL="$PGURL" DATABASE_SSL=false npm run db:migrate
+      - name: Memory and ffmpeg check (production server, real Postgres)
+        env:
+          ALLOW_FAKE_AUTH: "1"
+        run: DATABASE_URL="$PGURL" node scripts/ci/memory-check.mjs
+      - name: Migrate contract (post-deploy command) against Postgres
+        run: DATABASE_URL="$PGURL" DATABASE_SSL=false npm run db:migrate:contract
+      - name: Playwright e2e (production build, real Postgres)
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: ${{ runner.temp }}/pw.json
+          PLAYWRIGHT_HTML_OPEN: never
+        run: E2E_DATABASE_URL="$PGURL" npx playwright test --forbid-only --reporter=list,html,json
+      - name: Fail on skipped e2e tests
+        run: |
+          node -e '
+          const r = JSON.parse(require("fs").readFileSync(process.env.RUNNER_TEMP + "/pw.json", "utf8"));
+          const s = r.stats;
+          console.log("expected=" + s.expected + " skipped=" + s.skipped + " unexpected=" + s.unexpected + " flaky=" + s.flaky);
+          if (s.skipped > 0 || s.expected === 0) { console.error("skipped e2e tests are not allowed"); process.exit(1); }
+          '
+      - name: Upload Playwright artifacts
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: playwright-artifacts
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7

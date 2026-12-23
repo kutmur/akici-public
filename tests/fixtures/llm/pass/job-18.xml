@@ -1,0 +1,42 @@
+<!-- model: unknown | date: 2026-12-08 | source: out/work/jobs explainer.xml (post-normalization) -->
+<item anchor="intro" title="Abdulkerim Bardakci ve Alternatifler" text="Galatasaray savunmasinda Abdulkerim Bardakci'nin performans analizi ve potansiyel adaylarin karsilastirmasi."></item>
+<say lang="tr-TR" title="Abdulkerim Bardakci ve Alternatifler" text="[Abdulkerim Bardakci ve Alternatifler](#intro) sunumuna hos geldiniz. Bu calismada savunma hattimizdaki kritik bolgeleri analiz edecegiz."/>
+
+<item layout="ul" anchor="analiz-konulari" title="Elestirilen Alanlar" text="Abdulkerim'in savunmadaki zayif noktalarinin analizi.">
+<item anchor="hiz-sorunu" title="Hiz ve Arkaya Atilan Toplar"/>
+<item anchor="pozisyon-hatasi" title="Pozisyon Alma Hatalari"/>
+<item anchor="ikili-mucadele" title="Agirlik ve Ceviklik"/>
+</item>
+<say lang="tr-TR" title="Elestirilen Alanlar" text="[Analiz konularinda](#analiz-konulari) oncelikle [hiz ve arkaya atilan toplar](#hiz-sorunu), ardindan [pozisyon alma hatalari](#pozisyon-hatasi) ve son olarak [ikili mucadeledeki](#ikili-mucadele) ceviklik sorunlarini ele aliyoruz."/>
+
+<item type="scene" anchor="istatistik-karsilastirma" title="Performans Karsilastirmasi" text="Abdulkerim ile aday stoperlerin istatistiksel karsilastirmasi.">
+<item anchor="abdulkerim-stats" title="Abdulkerim: %65 Basari"/>
+<item anchor="aday-stats" title="Alternatif Aday: %78 Basari"/>
+<![CDATA[
+<div data-composition-id="istatistik-karsilastirma" data-width="960" data-height="540">
+  <div class="bar-a" style="position:absolute;bottom:100px;left:200px;width:100px;height:0;background:var(--sa)"></div>
+  <div class="bar-b" style="position:absolute;bottom:100px;left:600px;width:100px;height:0;background:var(--sb)"></div>
+</div>
+<style>
+.bar-a, .bar-b { border-radius: 8px; }
+</style>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.addLabel("abdulkerim-stats");
+tl.to(".bar-a", { height: 200, duration: 1 });
+tl.addLabel("aday-stats");
+tl.to(".bar-b", { height: 350, duration: 1 });
+window.__timelines["istatistik-karsilastirma"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Performans Karsilastirmasi" text="[Istatistik karsilastirmasinda](#istatistik-karsilastirma) gordugunuz uzere [Abdulkerim'in basari orani](#abdulkerim-stats) seviyesindeyken, [onerilen adaylarin basari orani](#aday-stats) belirgin sekilde yuksektir."/>
+
+<item layout="cards" anchor="aday-oyuncular" title="Onerilen Adaylar" text="Abdulkerim'e alternatif olabilecek savunma oyunculari.">
+<item anchor="aday-bir" title="Robin Knoche"/>
+<item anchor="aday-iki" title="Oumar Solet"/>
+<item anchor="aday-uc" title="Jorne Spileers"/>
+</item>
+<say lang="tr-TR" title="Onerilen Adaylar" text="[Onerilen adaylar](#aday-oyuncular) arasinda tecrubesiyle [Robin Knoche](#aday-bir), dinamizmiyle [Oumar Solet](#aday-iki) ve genc yetenegiyle [Jorne Spileers](#aday-uc) one cikmaktadir."/>
+
+<followup prompt="Robin Knoche'nin oyun kurma becerileri hakkinda detayli rapor istiyorum"/>
+<followup prompt="Oumar Solet'nin sakatlik gecmisi nasil incelenmeli"/>

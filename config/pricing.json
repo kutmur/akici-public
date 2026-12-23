@@ -1,0 +1,190 @@
+{
+  "llm": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "currency": "USD",
+      "inputPer1M": 0.75,
+      "outputPer1M": 3.75,
+      "cachedInputPer1M": 0.075,
+      "effectiveFrom": "2026-12-01"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "currency": "USD",
+      "inputPer1M": 1.5,
+      "outputPer1M": 7.5,
+      "cachedInputPer1M": 0.15,
+      "effectiveFrom": "2027-01-01"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "currency": "USD",
+      "inputPer1M": 0.75,
+      "outputPer1M": 3.75,
+      "cachedInputPer1M": 0.075,
+      "effectiveFrom": "2026-12-01"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "currency": "USD",
+      "inputPer1M": 1.5,
+      "outputPer1M": 7.5,
+      "cachedInputPer1M": 0.15,
+      "effectiveFrom": "2027-01-01"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "currency": "USD",
+      "inputPer1M": 0.3,
+      "outputPer1M": 2.5,
+      "cachedInputPer1M": 0.03,
+      "effectiveFrom": "2026-12-01"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "currency": "USD",
+      "inputPer1M": 0.25,
+      "outputPer1M": 1.5,
+      "cachedInputPer1M": 0.025,
+      "effectiveFrom": "2026-12-01"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-2.5-flash-lite",
+      "currency": "USD",
+      "inputPer1M": 0.1,
+      "outputPer1M": 0.4,
+      "cachedInputPer1M": 0.01,
+      "effectiveFrom": "2026-12-01"
+    },
+    {
+      "provider": "gemini",
+      "model": "fake-gemini",
+      "currency": "USD",
+      "inputPer1M": 0.1,
+      "outputPer1M": 0.4,
+      "effectiveFrom": "2026-12-01"
+    },
+    {
+      "provider": "evren",
+      "model": "deepseek-v4.1-flash",
+      "currency": "CR",
+      "inputPer1M": 0.567,
+      "outputPer1M": 2.268,
+      "cachedInputPer1M": 0.011,
+      "peak": {
+        "multiplier": 2,
+        "timezone": "Europe/Istanbul",
+        "days": [1, 2, 3, 4, 5],
+        "start": "09:00",
+        "end": "18:00",
+        "exceptDays": ["2027-01-01"]
+      },
+      "effectiveFrom": "2026-12-01"
+    },
+    {
+      "provider": "evren",
+      "model": "qwen3.8-flash-next",
+      "currency": "CR",
+      "inputPer1M": 0.567,
+      "outputPer1M": 1.776,
+      "cachedInputPer1M": 0.06,
+      "peak": {
+        "multiplier": 2,
+        "timezone": "Europe/Istanbul",
+        "days": [1, 2, 3, 4, 5],
+        "start": "09:00",
+        "end": "18:00",
+        "exceptDays": ["2027-01-01"]
+      },
+      "effectiveFrom": "2026-12-01"
+    },
+    {
+      "provider": "evren",
+      "model": "glm-5.3",
+      "currency": "CR",
+      "inputPer1M": 5.293,
+      "outputPer1M": 16.635,
+      "cachedInputPer1M": 0.982,
+      "peak": {
+        "multiplier": 2,
+        "timezone": "Europe/Istanbul",
+        "days": [1, 2, 3, 4, 5],
+        "start": "09:00",
+        "end": "18:00",
+        "exceptDays": ["2027-01-01"]
+      },
+      "effectiveFrom": "2026-12-01"
+    },
+    {
+      "provider": "evren",
+      "model": "gemma-4-31b",
+      "currency": "CR",
+      "inputPer1M": 0.378,
+      "outputPer1M": 1.285,
+      "cachedInputPer1M": 0.045,
+      "peak": {
+        "multiplier": 2,
+        "timezone": "Europe/Istanbul",
+        "days": [1, 2, 3, 4, 5],
+        "start": "09:00",
+        "end": "18:00",
+        "exceptDays": ["2027-01-01"]
+      },
+      "effectiveFrom": "2026-12-01"
+    },
+    {
+      "provider": "evren",
+      "model": "fake-evren",
+      "currency": "USD",
+      "inputPer1M": 0,
+      "outputPer1M": 0,
+      "effectiveFrom": "2026-12-01"
+    },
+    {
+      "provider": "fake",
+      "model": "fake",
+      "currency": "USD",
+      "inputPer1M": 0,
+      "outputPer1M": 0,
+      "effectiveFrom": "2026-12-01"
+    }
+  ],
+  "tts": [
+    {
+      "provider": "evren",
+      "model": "voxcpm2",
+      "currency": "CR",
+      "perMinute": 0.002268,
+      "peak": {
+        "multiplier": 2,
+        "timezone": "Europe/Istanbul",
+        "days": [1, 2, 3, 4, 5],
+        "start": "09:00",
+        "end": "18:00",
+        "exceptDays": ["2027-01-01"]
+      },
+      "effectiveFrom": "2026-12-01"
+    },
+    {
+      "provider": "azure",
+      "model": "azure",
+      "currency": "USD",
+      "perMinute": 0.015,
+      "effectiveFrom": "2026-12-01"
+    },
+    {
+      "provider": "fake",
+      "model": "fake",
+      "currency": "USD",
+      "perMinute": 0,
+      "effectiveFrom": "2026-12-01"
+    }
+  ]
+}

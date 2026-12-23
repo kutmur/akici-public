@@ -1,0 +1,107 @@
+<item anchor="intro" title="Transformer Mimarisi Nasıl Çalışır?" text="Modern yapay zekanın temelini oluşturan Transformer mimarisinin çalışma prensipleri."></item>
+<say lang="tr-TR" title="Transformer Mimarisi Nasıl Çalışır?" text="[Transformer mimarisi](#intro), modern yapay zekanın ve büyük dil modellerinin arkasındaki ana motordur. Geleneksel modeller veriyi sırayla işlerken, Transformer tüm metni aynı anda analiz edebilir. Bu sunumda, diziden diziye dönüşümün nasıl gerçekleştiğini adım adım inceleyeceğiz."/>
+
+<item layout="cards" anchor="geleneksel-vs-transformer" title="Geleneksel Modeller ve Transformer" text="Eski mimariler ile Transformer arasındaki farklar">
+<item anchor="rnn-yapisi" title="RNN ve LSTM" text="Veriyi adım adım, sırayla işler. Uzun dizilerde hafıza kaybı yaşar."/>
+<item anchor="paralel-islem" title="Paralel İşleme" text="Transformer tüm metni aynı anda okur. GPU gücünü tam kapasite kullanır."/>
+<item anchor="uzun-baglam" title="Uzun Bağlam" text="Metnin başı ile sonu arasındaki ilişkileri kolayca kurabilir."/>
+</item>
+<say lang="tr-TR" title="Geleneksel Modeller ve Transformer" text="[Geleneksel modeller ile Transformer arasındaki farkı anlamak](#geleneksel-vs-transformer) mimarinin önemini kavramak için ilk adımdır. Eski [RNN ve LSTM yapıları](#rnn-yapisi) kelimeleri bir zincir gibi sırayla işlediği için yavaştı. Transformer ise [paralel işleme kabiliyeti](#paralel-islem) sayesinde devasa verileri hızla öğrenir ve [uzun bağlam kurabilme](#uzun-baglam) yeteneğiyle cümleler arası anlam k kopukluklarını engeller."/>
+
+<item layout="cards" anchor="temel-bilesenler" title="Transformer'ın Ana Bileşenleri" text="Model iki temel bloktan oluşur">
+<item anchor="encoder-blogu" title="Encoder (Kodlayıcı)" text="Girdi metnini anlamsal temsil matrislerine dönüştürür."/>
+<item anchor="decoder-blogu" title="Decoder (Çözücü)" text="Anlamsal temsilleri kullanarak yeni çıktılar üretir."/>
+</item>
+<say lang="tr-TR" title="Transformer'ın Ana Bileşenleri" text="[Transformer mimarisi iki ana blok üzerine kuruludur](#temel-bilesenler). [Encoder bloğu](#encoder-blogu) girdi olarak verilen cümleyi derin anlamsal matematiksel temsil matrislerine dönüştürür. [Decoder bloğu](#decoder-blogu) ise bu anlam haritasını alarak bir sonraki en olası kelimeyi tahmin eder ve çıktıyı üretir."/>
+
+<item layout="ol" anchor="girdi-hazirligi" title="Girdinin Hazırlanması" text="Kelimelerin sayısal vektörlere dönüştürülme adımları">
+<item anchor="tokenization" title="1. Tokenization" text="Metin küçük parçalara veya kelimelere bölünür."/>
+<item anchor="embedding" title="2. Embedding" text="Her token yüksek boyutlu bir vektöre çevrilir."/>
+<item anchor="positional-encoding" title="3. Pozisyonel Kodlama" text="Sıra bilgisini korumak için vektörlere pozisyon bilgisi eklenir."/>
+</item>
+<say lang="tr-TR" title="Girdinin Hazırlanması" text="[Bir metnin modele girmeden önceki hazırlık süreci](#girdi-hazirligi) üç aşamada gerçekleşir. [İlk olarak tokenization](#tokenization) ile cümle parçalara ayrılır. [İkinci adımda embedding](#embedding) işlemi kelimeleri anlamlı vektörlere dönüştürür. [Son olarak pozisyonel kodlama](#positional-encoding) uygulanarak kelimelerin cümledeki sırası vektörlere eklenir."/>
+
+<item type="scene" anchor="attention-mekanizmasi" title="Self-Attention Mekanizması" text="Kelimelerin birbiriyle olan ilişkisini hesaplama">
+<item anchor="qkv-uretimi" title="Q, K, V Vektörleri"/>
+<item anchor="skor-hesabi" title="Skor ve Softmax"/>
+<item anchor="agirlikli-toplam" title="Ağırlıklı Vektör Çıktısı"/>
+<![CDATA[
+<div data-composition-id="attention-mekanizmasi" data-width="960" data-height="540">
+  <svg viewBox="0 0 960 540" width="960" height="540">
+    <g id="box-q" transform="translate(150, 100)">
+      <rect width="180" height="80" rx="10" fill="var(--sa)" opacity="0.8"/>
+      <text x="90" y="48" fill="var(--on-sa)" font-size="20" text-anchor="middle" font-family="sans-serif">Query (Soru)</text>
+    </g>
+    <g id="box-k" transform="translate(390, 100)">
+      <rect width="180" height="80" rx="10" fill="var(--sa)" opacity="0.8"/>
+      <text x="90" y="48" fill="var(--on-sa)" font-size="20" text-anchor="middle" font-family="sans-serif">Key (Anahtar)</text>
+    </g>
+    <g id="box-v" transform="translate(630, 100)">
+      <rect width="180" height="80" rx="10" fill="var(--sa)" opacity="0.8"/>
+      <text x="90" y="48" fill="var(--on-sa)" font-size="20" text-anchor="middle" font-family="sans-serif">Value (Değer)</text>
+    </g>
+    <circle id="dot-product" cx="360" cy="290" r="40" fill="var(--sa)" opacity="0"/>
+    <text id="dot-text" x="360" y="295" fill="var(--on-sa)" font-size="16" text-anchor="middle" font-family="sans-serif" opacity="0">Q · K</text>
+    <path id="arrow-score" d="M 360 330 L 360 410" stroke="var(--sa)" stroke-width="4" fill="none" opacity="0"/>
+    <g id="box-out" transform="translate(270, 410)" opacity="0">
+      <rect width="420" height="70" rx="10" fill="var(--sa)"/>
+      <text x="210" y="42" fill="var(--on-sa)" font-size="20" text-anchor="middle" font-family="sans-serif">Dikkat Ağırlıklı Vektör</text>
+    </g>
+  </svg>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.addLabel("qkv-uretimi");
+tl.from("#box-q, #box-k, #box-v", { y: -50, opacity: 0, duration: 0.8, stagger: 0.2 });
+tl.addLabel("skor-hesabi");
+tl.to("#dot-product, #dot-text, #arrow-score", { opacity: 1, duration: 0.8 });
+tl.addLabel("agirlikli-toplam");
+tl.to("#box-out", { opacity: 1, y: 0, duration: 0.8 });
+window.__timelines["attention-mekanizmasi"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Self-Attention Mekanizması" text="[Self-Attention mekanizmasını görsel olarak inceleyelim](#attention-mekanizmasi). [İlk aşamada girdi vektöründen Q, K ve V matrisleri üretilir](#qkv-uretimi). [Ardından Q ve K çarpılarak softmax ile ilişki skorları hesaplanır](#skor-hesabi). [Son adımda bu skorlar V ile çarpılarak](#agirlikli-toplam) her kelimenin bağlamına göre zenginleştirilmiş temsil elde edilir."/>
+
+<item layout="ul" anchor="multi-head-attention" title="Multi-Head Attention (Çok Başlı Dikkat)" text="Farklı anlamsal boyutları aynı anda öğrenme">
+<item anchor="paralel-baslar" title="Paralel Dikkat Başları" text="Model, metne birden fazla dikkat mekanizmasıyla aynı anda bakar."/>
+<item anchor="farkli-acilar" title="Farklı Anlamsal Açılar" text="Bir baş dilbilgisine odaklanırken, diğeri zamansal ilişkilere odaklanabilir."/>
+<item anchor="birlestirme" title="Çıktıların Birleştirilmesi" text="Tüm başlardan gelen bilgiler birleştirilerek tek bir matrise dönüştürülür."/>
+</item>
+<say lang="tr-TR" title="Multi-Head Attention (Çok Başlı Dikkat)" text="[Çok başlı dikkat yapısı](#multi-head-attention), modelin tek bir yere takılı kalmasını önler. [Paralel çalışan dikkat başları](#paralel-baslar) sayesinde metin aynı anda birden fazla perspektiften analiz edilir. [Her baş farklı anlamsal açılara odaklanır](#farkli-acilar) ve [son olarak bu çıktılar birleştirilerek](#birlestirme) zengin bir temsil oluşturulur."/>
+
+<item type="code" anchor="attention-kodu" title="PyTorch ile Self-Attention" text="Scaled Dot-Product Attention işleminin basitleştirilmiş Python kodu" language="python" filename="attention.py"><![CDATA[
+import torch
+import torch.nn.functional as F
+
+def scaled_dot_product_attention(Q, K, V):
+    d_k = Q.size(-1)
+    scores = torch.matmul(Q, K.transpose(-2, -1)) / torch.sqrt(torch.tensor(d_k, dtype=torch.float32))
+    attention_weights = F.softmax(scores, dim=-1)
+    output = torch.matmul(attention_weights, V)
+    return output, attention_weights
+]]></text></item>
+<say lang="tr-TR" title="PyTorch ile Self-Attention" text="[Bu kod örneğinde](#attention-kodu), matematiksel formülün PyTorch karşılığını görüyoruz. [Fonksiyon Q, K ve V matrislerini alır](#attention-kodu:L4 'def scaled_dot_product_attention(Q, K, V):'). Matris çarpımının ardından [skorlar vektör boyutuna bölünerek ölçeklenir](#attention-kodu:L6 'scores = torch.matmul(Q, K.transpose(-2, -1)) / torch.sqrt(torch.tensor(d_k, dtype=torch.float32))') ve [softmax ile ağırlıklara dönüştürülüp V ile çarpılır](#attention-kodu:L8 'output = torch.matmul(attention_weights, V)')."/>
+
+<item layout="cards" anchor="katman-yapisi" title="Encoder ve Decoder Katman Yapısı" text="Verinin bloklar içindeki akışı ve işlenmesi">
+<item anchor="feed-forward" title="Feed-Forward Ağı" text="Her attention katmanından sonra tam bağlantılı bir sinir ağı bulunur."/>
+<item anchor="residual-connections" title="Artık Bağlantılar (Residual)" text="Girdiler katman çıktısına eklenerek gradyan patlaması engellenir."/>
+<item anchor="layer-norm" title="Katman Normalizasyonu" text="Değerleri standartlaştırarak eğitimin kararlı olmasını sağlar."/>
+</item>
+<say lang="tr-TR" title="Encoder ve Decoder Katman Yapısı" text="[Bir Transformer katmanının içinde](#katman-yapisi) dikkat mekanizmasından daha fazlası vardır. Her katmanda [pozisyon bazlı Feed-Forward ağı](#feed-forward) veriyi işler. Bilginin kaybolmadan derin katmanlara aktarılması için [artık bağlantılar kullanılır](#residual-connections) ve eğitimin kararlılığı [katman normalizasyonu ile sağlanır](#layer-norm)."/>
+
+<item layout="ol" anchor="otoregresif-uretim" title="Decoder ve Otoregresif Üretim" text="Modelin metin üretme adımları">
+<item anchor="masked-attention" title="1. Maskelenmiş Dikkat" text="Gelecekteki kelimelerin görülmesi engellenir."/>
+<item anchor="encoder-decoder-att" title="2. Encoder-Decoder Dikkati" text="Decoder, Encoder'dan gelen özet bilgiye bakar."/>
+<item anchor="softmax-tahmin" title="3. Olasılık Dağılımı ve Tahmin" text="Sonraki kelime olasılık dağılımı ile seçilir."/>
+</item>
+<say lang="tr-TR" title="Decoder ve Otoregresif Üretim" text="[Decoder bloğunun metin üretme süreci](#otoregresif-uretim) adım adım ilerler. [Maskelenmiş dikkat katmanı](#masked-attention) modelin henüz üretmediği kelimelere bakmasını engeller. [Encoder-Decoder dikkat katmanı](#encoder-decoder-att) girdi metniyle ilişki kurar ve [son aşamada softmax ile sonraki kelime tahmin edilir](#softmax-tahmin)."/>
+
+<item layout="ul" anchor="ozet-sonuc" title="Özet ve Etkileri" text="Transformer mimarisinin yapay zekadaki devrimi">
+<item anchor="gpt-bert" title="BERT ve GPT Ailesi" text="Modern tüm LLM'ler Transformer mimarisi üzerine kurulmuştur."/>
+<item anchor="coklu-mod" title="Çoklu Modelli Yapı (Multimodal)" text="Sadece metin değil, görsel ve ses işlemede de standart hale geldi."/>
+<item anchor="verimlilik" title="Ölçeklenebilirlik" text="Daha fazla veri ve parametre ile doğrusal performans artışı sağlar."/>
+</item>
+<say lang="tr-TR" title="Özet ve Etkileri" text="[Transformer mimarisi yapay zeka dünyasını tamamen değiştirdi](#ozet-sonuc). [BERT ve GPT gibi dev modeller](#gpt-bert) tamamen bu altyapıyı kullanır. Mimari artık [görsel ve ses gibi farklı veri tiplerinde](#coklu-mod) de uygulanmaktadır ve [yüksek ölçeklenebilirliği sayesinde](#verimlilik) geleceğin modellerine temel oluşturmaya devam etmektedir."/>
+
+<followup prompt="Self-Attention mekanizmasındaki Query, Key ve Value kavramlarını günlük hayat örneğiyle açıklayabilir misin?"/>
+<followup prompt="Positional Encoding neden gereklidir ve Transformer kelime sırasını nasıl anlar?"/>

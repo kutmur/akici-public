@@ -1,0 +1,115 @@
+<!-- model: unknown | date: 2026-11-29 | source: out/jobs explainer.xml (post-normalization) -->
+<item anchor="intro" title="Solana Network Explained" text="A visual explainer of how the Solana blockchain works, from its core architecture to its speed and trade-offs."></item>
+<say lang="en-US" title="Solana Network Explained" text="[Welcome](#intro). In this short explainer, we will look at how the Solana network works, what makes it fast, and what trade-offs come with that speed."/>
+
+<item layout="cards" anchor="core-pillars" title="The Core Pillars of Solana" text="Four design ideas work together to make Solana fast.">
+<item anchor="proof-of-history" title="Proof of History" text="A verifiable clock that timestamps transactions before consensus."/>
+<item anchor="tower-bft" title="Tower BFT" text="A tuned version of Practical Byzantine Fault Tolerance that uses the clock."/>
+<item anchor="sealevel" title="Sealevel" text="A runtime that executes many smart contracts in parallel."/>
+<item anchor="gulf-stream" title="Gulf Stream" text="Forwards transactions to the validators that will process them next."/>
+</item>
+<say lang="en-US" title="The Core Pillars of Solana" text="[Solana rests on four main pillars](#core-pillars). [First, Proof of History](#proof-of-history), a verifiable clock that timestamps transactions before consensus. [Second, Tower BFT](#tower-bft), a tuned consensus protocol that leans on that clock. [Third, Sealevel](#sealevel), a runtime that runs smart contracts in parallel. [And fourth, Gulf Stream](#gulf-stream), which forwards transactions straight to the validators that will handle them."/>
+
+<item type="scene" anchor="proof-of-history-scene" title="How Proof of History Works" text="A continuous hash chain acts as a cryptographic clock.">
+<item anchor="hash-chain" title="Hash chain"/>
+<item anchor="timestamps" title="Timestamps"/>
+<item anchor="ordering" title="Ordering"/>
+<![CDATA[
+<div data-composition-id="proof-of-history-scene" data-width="960" data-height="540">
+  <div style="position:absolute;left:40px;top:30px;font-size:28px;font-weight:700">Proof of History: a verifiable clock</div>
+  <svg viewBox="0 0 960 540" width="960" height="540" style="position:absolute;left:0;top:0">
+    <g id="chain" stroke="var(--sa)" stroke-width="4" fill="none"></g>
+  </svg>
+  <div id="clock" style="position:absolute;right:60px;top:60px;font-size:56px;font-weight:700;color:var(--sa)">00:00</div>
+  <div id="label" style="position:absolute;left:40px;top:470px;font-size:22px;opacity:0">Each hash depends on the previous one</div>
+</div>
+<style>
+#chain circle { fill: var(--panel); }
+</style>
+<script>
+const tl = gsap.timeline({ paused: true });
+const g = $("#chain");
+const nodes = [];
+for (let i = 0; i < 6; i++) {
+  const x = 100 + i * 140, y = 260;
+  const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", 26);
+  c.setAttribute("stroke", "var(--sa)"); c.setAttribute("stroke-width", "4");
+  g.appendChild(c); nodes.push(c);
+  if (i > 0) {
+    const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    l.setAttribute("x1", x - 140 + 26); l.setAttribute("y1", y);
+    l.setAttribute("x2", x - 26); l.setAttribute("y2", y);
+    l.setAttribute("stroke", "var(--sa)"); l.setAttribute("stroke-width", "4");
+    g.insertBefore(l, c); nodes.push(l);
+  }
+}
+gsap.set(nodes, { opacity: 0 });
+tl.addLabel("hash-chain");
+tl.to(nodes, { opacity: 1, duration: 0.35, stagger: 0.18 });
+tl.addLabel("timestamps");
+const c = { v: 0 };
+tl.to(c, { v: 59, duration: 1, ease: "none", onUpdate: () => {
+  const s = Math.round(c.v);
+  $("#clock").textContent = "00:" + String(s).padStart(2, "0");
+}});
+tl.addLabel("ordering");
+tl.to("#label", { opacity: 1, duration: 0.6 });
+tl.to(nodes.filter(n => n.tagName === "circle"), { scale: 1.25, transformOrigin: "50% 50%", duration: 0.3, stagger: 0.12, yoyo: true, repeat: 1 });
+window.__timelines["proof-of-history-scene"] = tl;
+</script>
+]]></item>
+<say lang="en-US" title="How Proof of History Works" text="[This scene shows the heart of Solana](#proof-of-history-scene). [A continuous hash chain](#hash-chain) links each step to the one before it. [That chain produces timestamps](#timestamps) without waiting for validators to agree on time. [The result is a reliable ordering](#ordering) of events, a cryptographic clock for the whole network."/>
+
+<item type="scene" anchor="throughput-scene" title="Speed and Parallel Execution" text="Sealevel runs non-conflicting transactions at the same time.">
+<item anchor="parallel-lanes" title="Parallel lanes"/>
+<item anchor="throughput-counter" title="Throughput"/>
+<item anchor="finality" title="Fast finality"/>
+<![CDATA[
+<div data-composition-id="throughput-scene" data-width="960" data-height="540">
+  <div style="position:absolute;left:40px;top:30px;font-size:28px;font-weight:700">Sealevel: parallel execution</div>
+  <div id="lanes" style="position:absolute;left:60px;top:110px;width:840px"></div>
+  <div id="tps" style="position:absolute;left:60px;top:390px;font-size:72px;font-weight:700;color:var(--sa)">0</div>
+  <div style="position:absolute;left:60px;top:470px;font-size:20px">transactions per second (illustrative)</div>
+</div>
+<style>
+.lane { height: 44px; margin-bottom: 14px; background: color-mix(in srgb, var(--sa) 15%, transparent); border-radius: 8px; position: relative; overflow: hidden; }
+.blk { position: absolute; top: 8px; width: 28px; height: 28px; border-radius: 6px; background: var(--sa); }
+</style>
+<script>
+const tl = gsap.timeline({ paused: true });
+const lanes = $("#lanes");
+const blocks = [];
+for (let r = 0; r < 4; r++) {
+  const row = document.createElement("div");
+  row.className = "lane";
+  for (let i = 0; i < 10; i++) {
+    const b = document.createElement("div");
+    b.className = "blk";
+    b.style.left = (i * 80) + "px";
+    row.appendChild(b); blocks.push(b);
+  }
+  lanes.appendChild(row);
+}
+gsap.set(blocks, { opacity: 0, scale: 0.4 });
+tl.addLabel("parallel-lanes");
+tl.to(blocks, { opacity: 1, scale: 1, duration: 0.4, stagger: { each: 0.04, from: "start" } });
+tl.addLabel("throughput-counter");
+const c = { v: 0 };
+tl.to(c, { v: 65000, duration: 1.4, ease: "power1.out", onUpdate: () => ($("#tps").textContent = Math.round(c.v).toLocaleString()) });
+tl.addLabel("finality");
+tl.to(blocks, { x: 40, duration: 0.5, stagger: 0.02, yoyo: true, repeat: 1, ease: "power1.inOut" });
+window.__timelines["throughput-scene"] = tl;
+</script>
+]]></item>
+<say lang="en-US" title="Speed and Parallel Execution" text="[This scene shows why Solana is fast](#throughput-scene). [Sealevel splits work into parallel lanes](#parallel-lanes), so transactions that touch different accounts run at the same time. [That pushes throughput into the tens of thousands](#throughput-counter) of transactions per second. [And blocks reach fast finality](#finality), usually in a matter of seconds."/>
+
+<item layout="ul" anchor="tradeoffs" title="Trade-offs and Considerations" text="Speed comes with real costs to keep in mind.">
+<item anchor="hardware" title="High hardware requirements" text=""/>
+<item anchor="outages" title="Occasional network outages" text=""/>
+<item anchor="decentralization" title="Validator decentralization debate" text=""/>
+</item>
+<say lang="en-US" title="Trade-offs and Considerations" text="[There are trade-offs to weigh](#tradeoffs). [Validators need powerful hardware](#hardware) to keep up. [The network has had occasional outages](#outages) during heavy load. [And there is an ongoing debate about decentralization](#decentralization) among validators. Solana trades some resilience for speed."/>
+
+<followup prompt="How does Solana's Proof of History compare to Ethereum's proof of stake?"/>
+<followup prompt="What happens to a Solana transaction from submission to finality, step by step?"/>

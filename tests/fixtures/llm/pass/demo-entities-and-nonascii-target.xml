@@ -1,0 +1,12 @@
+<!-- model: hand-reconstructed | date: 2026-12-08 | source: demo failure, entity-encoded brackets and non-ASCII link target next to ASCII anchor -->
+<item anchor="giris" title="Özet" text="Kısa bir özet."></item>
+<say lang="tr-TR" title="Özet" text="&#91;Özet&#93;(#giris) ile başlıyoruz. &#91;Ekranda başlık belirir&#93; Sonra devam ediyoruz."/>
+
+<item layout="ol" anchor="adimlar" title="Adımlar" text="İki adım.">
+<item anchor="adim-bir" title="Birinci"/>
+<item anchor="adim-iki" title="İkinci"/>
+</item>
+<say lang="tr-TR" title="Adımlar" text="[Adımlar](#adimlar) şöyle. [Birinci adım](#adım-bir) önce gelir, sonra [ikinci adım](#adim-iki) gelir."/>
+
+<followup prompt="Başka adım var mı?"/>
+<followup prompt="Sıra değişir mi?"/>

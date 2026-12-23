@@ -1,0 +1,41 @@
+<!-- model: unknown | date: 2026-12-08 | source: out/work/jobs explainer.xml (post-normalization) -->
+<item anchor="giris" title="Omer Bilen Hocanin Final Sinavi" text="Bursa Teknik Universitesinde Veri Analitigi dersi final sinavi hakkinda merak edilenler."></item>
+<say lang="tr-TR" title="Omer Bilen Hocanin Final Sinavi" text="[Bu sunumda](#giris) Omer Bilen hocanin veri analitigi final sinavindaki yaklasimini inceleyecegiz."/>
+
+<item layout="cards" anchor="sinav-tarzi" title="Sinav Stratejisi" text="Sinavda karsilasabileceginiz temel yaklasimlar.">
+<item anchor="kavramsal" title="Kavramsal Derinlik" text="Teorik bilgiyi yorumlama becerisi."/>
+<item anchor="uygulama" title="Kod ve Analiz" text="Python uzerinden veri setlerini yorumlama."/>
+<item anchor="zorluk" title="Zorluk Derecesi" text="Ogrenciyi dusunmeye zorlayan secici sorular."/>
+</item>
+<say lang="tr-TR" title="Sinav Stratejisi" text="[Sinav tarzi](#sinav-tarzi) hakkinda uc temel nokta vardir. [Birincisi](#kavramsal) kavramsal derinlige onem vermesidir. [Ikincisi](#uygulama) pratik kod yazma ve analiz yetenegidir. [Ucuncusu](#zorluk) ise sinavin zorluk derecesinin dusundurucu olmasidir."/>
+
+<item type="scene" anchor="zorluk-analizi" title="Sinav Zorluk Analizi" text="Ogrenci performansinin zorluk ile iliskisi.">
+<item anchor="orta" title="Orta seviye sorular"/>
+<item anchor="kazik" title="Ayirt edici zor sorular"/>
+<![CDATA[
+<div data-composition-id="zorluk-analizi" data-width="960" data-height="540">
+  <svg viewBox="0 0 960 540" width="960" height="540">
+    <rect id="bar1" x="200" y="400" width="150" height="0" fill="var(--sa)"/>
+    <rect id="bar2" x="500" y="400" width="150" height="0" fill="var(--sb)"/>
+  </svg>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.addLabel("orta");
+tl.to("#bar1", { height: 200, duration: 1 });
+tl.addLabel("kazik");
+tl.to("#bar2", { height: 350, duration: 1 });
+window.__timelines["zorluk-analizi"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Sinav Zorluk Analizi" text="[Zorluk analizi](#zorluk-analizi) grafiksel olarak gosterilmistir. [Orta seviye sorular](#orta) genel bir dagilim gosterirken, [ayirt edici zor sorular](#kazik) basariyi belirleyen temel unsurdur."/>
+
+<item layout="ul" anchor="tavsiyeler" title="Basari Ipuclari" text="Sinavdan iyi not almak icin yapilmasi gerekenler.">
+<item anchor="notlar" title="Ders notlarini tekrar et"/>
+<item anchor="uygulama-yap" title="Ornek veri setleri ile calis"/>
+<item anchor="analiz" title="Sonuclari yorumlamayi ogren"/>
+</item>
+<say lang="tr-TR" title="Basari Ipuclari" text="[Basari icin](#tavsiyeler) su adimlari izleyin. [Ilk olarak](#notlar) ders notlarini tekrar edin. [Ikinci olarak](#uygulama-yap) bolca uygulama yapin. [Son olarak](#analiz) cikan sonuclari yorumlamaya odaklanin."/>
+
+<followup prompt="Veri analitigi sinavinda en cok hangi konulardan soru gelir?"/>
+<followup prompt="Omer Bilen hocanin sinavinda gecme notu nasil belirlenir?"/>

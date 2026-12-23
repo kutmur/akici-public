@@ -1,0 +1,22 @@
+<item anchor="intro" theme="paper" title="Contrast guard" text="White text on a yellow fill is corrected."></item>
+<say lang="en-US" title="Contrast guard" text="[This explainer checks that text stays readable](#intro)."/>
+
+<item type="scene" anchor="sun" title="Sun and label" text="A white label on a yellow sun.">
+<item anchor="s-show" title="Show"/>
+<![CDATA[
+<div data-composition-id="sun" data-width="960" data-height="540">
+  <svg width="960" height="540" style="position:absolute;left:0;top:0">
+    <circle id="sun" cx="200" cy="200" r="90" fill="#ffd60a"></circle>
+    <text id="svg-label" x="200" y="208" text-anchor="middle" font-size="26" fill="#ffffff">Sun</text>
+  </svg>
+  <div id="chip" style="position:absolute;left:400px;top:150px;width:220px;padding:20px;background:#ffd60a;color:#ffffff;font-size:26px">Warm chip</div>
+  <div id="plain" style="position:absolute;left:400px;top:300px;font-size:26px">Plain text</div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.addLabel("s-show");
+  tl.from("#chip", { opacity: 0, duration: 0.5 });
+  window.__timelines["sun"] = tl;
+</script>
+]]></item>
+<say lang="en-US" title="Sun and label" text="[A white label sits on a yellow sun](#s-show)."/>

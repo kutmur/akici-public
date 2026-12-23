@@ -1,0 +1,94 @@
+<item anchor="intro" title="Persistent Agents Nedir?" text="Yapay zekada durum koruyan ve kesintisiz çalışan ajan mimarisi"></item>
+<say lang="tr-TR" title="Persistent Agents Nedir?" text="[Persistent Agents](#intro) veya Türkçe adıyla kalıcı yapay zeka ajanları, etkileşim bittiğinde sıfırlanmayan ve durumunu hafızasında tutan akıllı sistemlerdir. Geleneksel sohbet botları her istekte sıfırdan başlarken, kalıcı ajanlar geçmiş deneyimlerini ve görev adımlarını veri tabanında saklar. Bu sayede günler süren karmaşık işleri bile kaldığı yerden sorunsuz şekilde sürdürebilirler."/>
+
+<item layout="cards" anchor="geleneksel-vs-kalici" title="Geleneksel ve Kalıcı Ajan Farkı" text="İki farklı yapay zeka yaklaşımının karşılaştırılması">
+<item anchor="stateless-yapisi" title="Durumsuz (Stateless)" text="Her oturumda hafıza sıfırlanır, geçmiş bağlam kaybolur."/>
+<item anchor="stateful-yapisi" title="Durumlu (Stateful)" text="Çalışma durumu ve değişkenler kalıcı olarak kaydedilir."/>
+<item anchor="uzun-bellek" title="Uzun Süreli Bellek" text="Kullanıcı tercihlerini ve geçmiş kararları hatırlama yeteneği."/>
+</item>
+<say lang="tr-TR" title="Geleneksel ve Kalıcı Ajan Farkı" text="[Geleneksel ve kalıcı ajanlar arasındaki farkı](#geleneksel-vs-kalici) anlamak, modern yapay zeka mimarilerini kavramanın temel koşuludur. Eski nesil [durumsuz sistemler](#stateless-yapisi) her yeni mesajda geçmişi unutarak çalışırken, kalıcı mimariler [durumlu yapıları](#stateful-yapisi) sayesinde süreci anlık olarak veri tabanına işler. Bu mimari sayesinde ajan [uzun süreli bellek](#uzun-bellek) oluşturarak geçmiş kararlarını ve kullanıcı tercihlerini unutmadan hareket eder."/>
+
+<item layout="cards" anchor="mimari-bilesenler" title="Kalıcı Ajan Yapı Taşları" text="Sürekliliği sağlayan temel teknik katmanlar">
+<item anchor="durum-deposu" title="Durum Deposu (State Store)" text="Değişkenlerin ve mevcut görev adımlarının saklandığı alan."/>
+<item anchor="hafiza-katmani" title="Vektör Bellek" text="Geçmiş deneyimlerin anlamsal olarak arandığı veritabanı."/>
+<item anchor="arac-entegrasyonu" title="Dış Araç Bağlantıları" text="API ve veri kaynaklarıyla kurulan kesintisiz entegrasyon."/>
+</item>
+<say lang="tr-TR" title="Kalıcı Ajan Yapı Taşları" text="[Bir kalıcı ajanı oluşturan temel bileşenler](#mimari-bilesenler), sistemin hatasız ve sürekli çalışmasını sağlar. Sistemin kalbinde yer alan [durum deposu](#durum-deposu) ajanın o anda hangi adımda olduğunu kaydeder. [Vektör bellek katmanı](#hafiza-katmani) geçmiş tecrübeleri anlamsal olarak sorgulama imkanı sunarken, [dış araç bağlantıları](#arac-entegrasyonu) sayesinde ajanın harici servislerle sürekli iletişimde kalması sağlanır."/>
+
+<item layout="ol" anchor="calisma-adimlari" title="Kalıcı Ajan Çalışma Döngüsü" text="Bir görevin adım adım yürütülme süreci">
+<item anchor="algilama" title="1. Girdi ve Bağlam Alımı" text=""/>
+<item anchor="karar-verme" title="2. Planlama ve Karar" text=""/>
+<item anchor="eylem" title="3. Araç Çalıştırma" text=""/>
+<item anchor="durum-guncelleme" title="4. Durum Kaydı" text=""/>
+</item>
+<say lang="tr-TR" title="Kalıcı Ajan Çalışma Döngüsü" text="[Kalıcı ajanların çalışma mantığı](#calisma-adimlari) belirli bir döngü etrafında şekillenir. Süreç ilk olarak [girdi ve bağlam alımı](#algilama) ile başlayarak ajana mevcut durum anlatılır. Ardından sistem [planlama ve karar](#karar-verme) aşamasına geçerek yapacağı işlemleri belirler. Sonrasında ilgili [araç çalıştırma](#eylem) gerçekleşir ve en son adımda [durum kaydı](#durum-guncelleme) yapılarak bir sonraki döngüye veri aktarılır."/>
+
+<item type="code" anchor="kod-ornegi" title="Python ile Kalıtsal Durum Yönetimi" text="Ajan durumunun kay kaydedilmesi ve yüklenmesi" language="python" filename="agent_state.py"><![CDATA[
+class PersistentAgent:
+    def __init__(self, agent_id, storage):
+        self.agent_id = agent_id
+        self.storage = storage
+        self.state = self.storage.load(agent_id) or {"step": 0, "memory": []}
+
+    def execute_step(self, action):
+        self.state["step"] += 1
+        self.state["memory"].append(action)
+        self.storage.save(self.agent_id, self.state)
+]]></item>
+<say lang="tr-TR" title="Python ile Kalıtsal Durum Yönetimi" text="[Bu kod örneği](#kod-ornegi), kalıcı bir ajanın durumunu nasıl sakladığını basitçe gösterir. Kodun başında yer alan [sınıf tanımı](#kod-ornegi:L1 'class PersistentAgent:') ajan kimliği ve depolama alanını başlatır. Ajan adımı çalıştırdığında [durum güncellenir](#kod-ornegi:L8 'self.state["step"] += 1') ve yapılan işlem dizisi belleğe eklenir. Son satırda ise [durum kaydedilerek](#kod-ornegi:L10 'self.storage.save') sistem olası bir kesintide bile veriyi koruma altına alır."/>
+
+<item type="scene" anchor="akissahnesi" title="Döngüsel Akış Görselleştirme" text="Kalıcı ajanın hafıza ve eylem döngüsü">
+<item anchor="veri-girisi" title="Girdi ve Durum Oku"/>
+<item anchor="islem-dongusu" title="İşlem ve Araç Çağrısı"/>
+<item anchor="kayit" title="Kalıcı Hafızaya Yaz"/>
+<![CDATA[
+<div data-composition-id="akissahnesi" data-width="960" data-height="540">
+  <svg viewBox="0 0 960 540" width="960" height="540">
+    <rect id="node1" x="120" y="220" width="180" height="100" rx="16" fill="var(--sa)" opacity="0.2" stroke="var(--sa)" stroke-width="4"/>
+    <text x="210" y="275" fill="var(--ink)" font-size="20" text-anchor="middle" font-weight="bold">Girdi & Durum</text>
+
+    <rect id="node2" x="390" y="220" width="180" height="100" rx="16" fill="var(--sa)" opacity="0.2" stroke="var(--sa)" stroke-width="4"/>
+    <text x="480" y="275" fill="var(--ink)" font-size="20" text-anchor="middle" font-weight="bold">İşlem & Karar</text>
+
+    <rect id="node3" x="660" y="220" width="180" height="100" rx="16" fill="var(--sa)" opacity="0.2" stroke="var(--sa)" stroke-width="4"/>
+    <text x="750" y="275" fill="var(--ink)" font-size="20" text-anchor="middle" font-weight="bold">Kalıcı Kayıt</text>
+
+    <path id="arrow1" d="M 300 270 L 390 270" stroke="var(--sa)" stroke-width="4" fill="none" stroke-dasharray="100" stroke-dashoffset="100"/>
+    <path id="arrow2" d="M 570 270 L 660 270" stroke="var(--sa)" stroke-width="4" fill="none" stroke-dasharray="100" stroke-dashoffset="100"/>
+    <path id="loopback" d="M 750 320 C 750 440 210 440 210 320" stroke="var(--sa)" stroke-width="4" fill="none" stroke-dasharray="800" stroke-dashoffset="800"/>
+  </svg>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.addLabel("veri-girisi");
+tl.to("#node1", { opacity: 1, duration: 0.6 });
+tl.to("#arrow1", { strokeDashoffset: 0, duration: 0.6 });
+
+tl.addLabel("islem-dongusu");
+tl.to("#node2", { opacity: 1, duration: 0.6 });
+tl.to("#arrow2", { strokeDashoffset: 0, duration: 0.6 });
+
+tl.addLabel("kayit");
+tl.to("#node3", { opacity: 1, duration: 0.6 });
+tl.to("#loopback", { strokeDashoffset: 0, duration: 1 });
+window.__timelines["akissahnesi"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Döngüsel Akış Görselleştirme" text="[Animasyonu izleyerek](#akissahnesi) ajanın sürekli bilgi döngüsünü daha net görebilirsiniz. İlk aşamada [girdi ve mevcut durum okunur](#veri-girisi) ve ajanın başlangıç noktası belirlenir. Ardından [işlem ve karar mekanizması](#islem-dongusu) çalışarak gerekli eylemleri üretir. Son adımda ise [veriler kalıcı hafızaya yazılır](#kayit) ve sistem bir sonraki işlem için kendini günceller."/>
+
+<item layout="ul" anchor="kullanim-alanlari" title="Öne Çıkan Kullanım Alanları" text="Persistent Agents teknolojisinin uygulandığı alanlar">
+<item anchor="yazilim-gelistirme" title="Otonom Yazılım Ajanları" text="Kod tabanını inceleyip uzun süreli hata düzeltme yapan sistemler."/>
+<item anchor="otonom-asistanlar" title="Kişiselleştirilmiş Asistanlar" text="Kullanıcının alışkanlıklarını zamanla öğrenen dijital yardımcılar."/>
+<item anchor="is-akis-otomasyonu" title="Karmaşık İş Akışları" text="Birden fazla aşamadan oluşan kurumsal süreçlerin yönetimi."/>
+</item>
+<say lang="tr-TR" title="Öne Çıkan Kullanım Alanları" text="[Kalıcı ajan teknolojisi](#kullanim-alanlari) günümüzde pek çok kritik sektörde kendine yer bulmaktadır. Örneğin [otonom yazılım ajanları](#yazilim-gelistirme) projelerdeki hataları günlerce süren analizlerle kendi kendine çözebilir. Yapay zeka tabanlı [kişiselleştirilmiş asistanlar](#otonom-asistanlar) zamanla sizi tanır ve tercihlerinize uyum sağlar. Ayrıca [karmaşık iş akışları](#is-akis-otomasyonu) otomatikleştirilerek insan müdahalesine ihtiyaç duymayan süreçler kurulur."/>
+
+<item layout="cards" anchor="ozet" title="Özet ve Gelecek Bakışı" text="Kalıcı ajanların sağladığı temel avantajlar">
+<item anchor="sureklilik" title="Kesintisiz Süreklilik" text="Sistem çökse bile kalınan adımlardan devam edebilme."/>
+<item anchor="esneklik" title="Yüksek Esneklik" text="Değişen koşullara göre geçmiş verileri kullanarak adapte olma."/>
+<item anchor="guvenilirlik" title="Güvenilir Yönetim" text="Uzun vadeli hedefleri adım adım ve hatasız takip etme."/>
+</item>
+<say lang="tr-TR" title="Özet ve Gelecek Bakışı" text="[Özetlemek gerekirse](#ozet), persistent agents yapay zekayı anlık bir yanıt aracı olmaktan çıkarıp otonom bir iş ortağına dönüştürür. [Kesintisiz süreklilik](#sureklilik) sayesinde sunucu kapansa bile ajanın hafızası korunur. Bu durum sisteme [yüksek esneklik](#esneklik) kazandırır ve uzun vadeli işlerde [güvenilir yönetim](#guvenilirlik) imkanı sağlar."/>
+
+<followup prompt="Persistent Agents geliştirmek için hangi framework ve veri tabanları kullanılır?"/>
+<followup prompt="Kalıcı ajanlarda bellek ve durum yönetimi yaparken güvenlik nasıl sağlanır?"/>

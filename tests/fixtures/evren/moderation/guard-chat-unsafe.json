@@ -1,0 +1,31 @@
+{
+  "id": "chatcmpl-fixture",
+  "object": "chat.completion",
+  "created": 1796755910,
+  "model": "qwen3-guard-4b",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Safety: Unsafe\nCategories: Violent",
+        "refusal": null,
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": null
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "service_tier": null,
+  "system_fingerprint": "vllm-0.28.0-aad5e68a",
+  "usage": {
+    "prompt_tokens": 307,
+    "total_tokens": 316,
+    "completion_tokens": 9,
+    "prompt_tokens_details": null,
+    "completion_tokens_details": null
+  }
+}

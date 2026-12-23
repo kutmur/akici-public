@@ -1,0 +1,41 @@
+<!-- model: unknown | date: 2026-12-08 | source: out/work/jobs explainer.xml (post-normalization) -->
+<item anchor="giris" title="Derin Ogrenmede Overfit Nedir" text="Modelin veriyi ezberlemesi sorunu"></item>
+<say lang="tr-TR" title="Derin Ogrenmede Overfit Nedir" text="[Derin ogrenmede overfit](#giris) veya asiri ogrenme, bir modelin egitim verisindeki gurultuyu ve detaylari ogrenip yeni verilerde basarisiz olmasi durumudur."/>
+<item layout="cards" anchor="overfit-nedenleri" title="Overfit Nedenleri" text="Modelin performansini dusuren temel sebepler">
+<item anchor="karma-model" title="Cok Karmaşık Model" text="Modelin kapasitesinin veri setinden buyuk olmasi"/>
+<item anchor="az-veri" title="Yetersiz Veri" text="Modelin genelleme yapacak kadar cesitli ornek gorememesi"/>
+<item anchor="uzun-egitim" title="Uzun Egitim Suresi" text="Modelin egitim verisini ezberleyene kadar calistirilmasi"/>
+</item>
+<say lang="tr-TR" title="Overfit Nedenleri" text="[Overfit nedenleri](#overfit-nedenleri) arasinda [cok karmasik model yapilari](#karma-model), [yetersiz veri miktari](#az-veri) ve [gereginden uzun egitim sureleri](#uzun-egitim) yer alir."/>
+<item type="scene" anchor="egitim-egrisi" title="Egitim ve Test Kaybi" text="Overfit aninda kayip degerlerinin degisimi">
+<item anchor="egitim-kaybi" title="Egitim Kaybi"/>
+<item anchor="test-kaybi" title="Test Kaybi"/>
+<![CDATA[
+<div data-composition-id="egitim-egrisi" data-width="960" data-height="540">
+  <svg viewBox="0 0 960 540" width="960" height="540">
+    <path id="train-line" d="M100 400 Q300 350 800 100" fill="none" stroke="var(--sa)" stroke-width="4"/>
+    <path id="test-line" d="M100 400 Q300 350 500 200 Q700 250 800 350" fill="none" stroke="var(--sd)" stroke-width="4" stroke-dasharray="10"/>
+  </svg>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.addLabel("egitim-kaybi");
+tl.from("#train-line", { drawSVG: 0, duration: 2 });
+tl.addLabel("test-kaybi");
+tl.from("#test-line", { drawSVG: 0, duration: 2 });
+window.__timelines["egitim-egrisi"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Egitim ve Test Kaybi" text="[Egitim egrisi sahnesinde](#egitim-egrisi), mavi cizgi [egitim kaybinin](#egitim-kaybi) azaldigini gosterirken, kirmizi cizgi [test kaybinin](#test-kaybi) bir noktadan sonra tekrar yukseldigini gosterir."/>
+<item type="code" anchor="cozum-yontemleri" title="Cozum Yontemleri" text="Overfit ile mucadele etmek icin yaygin teknikler" language="python" filename="dropout.py"><![CDATA[
+import torch.nn as nn
+# Dropout katmani ekleyerek ezberlemeyi azaltiriz
+model = nn.Sequential(
+    nn.Linear(128, 64),
+    nn.ReLU(),
+    nn.Dropout(0.5) 
+)
+]]></item>
+<say lang="tr-TR" title="Cozum Yontemleri" text="[Cozum yontemleri](#cozum-yontemleri) arasinda en etkili yontemlerden biri olan [Dropout](#cozum-yontemleri:L6 'nn.Dropout(0.5)') katmani ile rastgele noronlar devre disi birakilarak ezberleme engellenir."/>
+<followup prompt="Overfit nasil tespit edilir?"/>
+<followup prompt="Regularizasyon teknikleri nelerdir?"/>

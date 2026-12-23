@@ -1,0 +1,22 @@
+<item anchor="intro" theme="midnight" title="Midnight theme" text="A dark curated theme and a toolkit chart."></item>
+<say lang="en-US" title="Midnight theme" text="[This explainer uses the midnight theme](#intro)."/>
+
+<item type="scene" anchor="dark-chart" title="A chart on a dark theme" text="Bars use the midnight fills.">
+<item anchor="d-bars" title="Bars grow"/>
+<![CDATA[
+<div data-composition-id="dark-chart" data-width="960" data-height="540">
+  <svg id="art" width="960" height="540" style="position:absolute;left:0;top:0;overflow:visible"></svg>
+</div>
+<script>
+  const chart = akici.chart.bar([{ label: "A", value: 3 }, { label: "B", value: 8 }, { label: "C", value: 5 }], { x: 160, y: 40, width: 640, height: 440 });
+  document.getElementById("art").append(chart.g);
+  const tl = gsap.timeline({ paused: true });
+  tl.addLabel("d-bars");
+  tl.from(chart.bars, { scaleY: 0, duration: 0.6, stagger: 0.1 });
+  window.__timelines["dark-chart"] = tl;
+</script>
+]]></item>
+<say lang="en-US" title="A chart on a dark theme" text="[The bars grow](#d-bars) in the midnight fills."/>
+
+<followup prompt="Which themes are dark?"/>
+<followup prompt="What does a toolkit chart look like?"/>

@@ -1,0 +1,134 @@
+<!-- model: unknown | date: 2026-12-08 | source: out/work/jobs explainer.xml (post-normalization) -->
+<item anchor="intro" title="Galatasaray'a Sol Stoper Transferi" text="Doğru sol stoperi bulmanın yol haritası: ihtiyaç analizinden imzaya kadar adım adım bir plan."></item>
+<say lang="tr-TR" title="Galatasaray'a Sol Stoper Transferi" text="[Galatasaray'a sol stoper transferi](#intro) nasıl yaparız? Bu sunumda ihtiyaç analizinden başlayıp izleme, eleme, pazarlık ve imza aşamalarına kadar uzanan net bir yol haritası çizeceğiz."/>
+
+<item layout="ol" anchor="transfer-plan" title="Transferin Beş Adımı" text="Bir sol stoper transferini sistematik hale getiren süreç.">
+<item anchor="adim-ihtiyac" title="İhtiyaç analizi" text=""/>
+<item anchor="adim-izleme" title="Scout izleme" text=""/>
+<item anchor="adim-eleme" title="Veriyle eleme" text=""/>
+<item anchor="adim-pazarlik" title="Pazarlık" text=""/>
+<item anchor="adim-imza" title="İmza ve uyum" text=""/>
+</item>
+<say lang="tr-TR" title="Transferin Beş Adımı" text="[Transfer sürecinin özeti](#transfer-plan). Önce [ihtiyaç analizi](#adim-ihtiyac) yapılır. Ardından [scout izleme](#adim-izleme) gelir. Sonra [veriyle eleme](#adim-eleme) yapılır. Devamında [pazarlık](#adim-pazarlik) aşaması vardır. Ve son olarak [imza ve uyum](#adim-imza) süreci başlar."/>
+
+<item type="scene" anchor="profil-radari" title="Aradığımız Profil" text="Sol stoperde öncelikli özelliklerin ağırlığı.">
+<item anchor="radar-hiz" title="Hız"/>
+<item anchor="radar-pas" title="Pas"/>
+<item anchor="radar-hava" title="Hava topu"/>
+<item anchor="radar-bask" title="Baskı"/>
+<item anchor="radar-uyum" title="Uyum"/>
+<![CDATA[
+<div data-composition-id="profil-radari" data-width="960" data-height="540" style="position:relative;font-family:inherit">
+  <svg viewBox="0 0 960 540" width="960" height="540">
+    <g stroke="var(--sa)" stroke-opacity="0.25" fill="none" stroke-width="2">
+      <circle cx="300" cy="280" r="160"/><circle cx="300" cy="280" r="110"/><circle cx="300" cy="280" r="60"/>
+      <line x1="300" y1="120" x2="300" y2="440"/>
+      <line x1="140" y1="280" x2="460" y2="280"/>
+    </g>
+    <polygon id="radar-shape" fill="var(--sa)" fill-opacity="0.35" stroke="var(--sa)" stroke-width="4"/>
+  </svg>
+  <div id="labels" style="position:absolute;left:560px;top:120px;font-size:26px;line-height:2">
+    <div id="l-hiz">Hız</div>
+    <div id="l-pas">Pas</div>
+    <div id="l-hava">Hava topu</div>
+    <div id="l-bask">Baskı</div>
+    <div id="l-uyum">Uyum</div>
+  </div>
+</div>
+<style>
+#labels div { opacity: 0.3; }
+</style>
+<script>
+const tl = gsap.timeline({ paused: true });
+const cx = 300, cy = 280;
+const dirs = [[0,-1],[0.95,-0.31],[0.59,0.81],[-0.59,0.81],[-0.95,-0.31]];
+const vals = [0.9, 0.85, 0.8, 0.7, 0.75];
+const shape = $("#radar-shape");
+function setShape(k) {
+  const pts = dirs.map((d,i) => [cx + d[0]*160*vals[i]*k, cy + d[1]*160*vals[i]*k]);
+  shape.setAttribute("points", pts.map(p => p[0].toFixed(1)+","+p[1].toFixed(1)).join(" "));
+}
+const st = { k: 0 };
+tl.addLabel("radar-hiz");
+tl.to(st, { k: 1, duration: 1.2, ease: "power2.out", onUpdate: () => setShape(st.k) });
+tl.to("#l-hiz", { opacity: 1, duration: 0.3 }, "<");
+tl.addLabel("radar-pas");
+tl.to("#l-pas", { opacity: 1, duration: 0.3 });
+tl.addLabel("radar-hava");
+tl.to("#l-hava", { opacity: 1, duration: 0.3 });
+tl.addLabel("radar-bask");
+tl.to("#l-bask", { opacity: 1, duration: 0.3 });
+tl.addLabel("radar-uyum");
+tl.to("#l-uyum", { opacity: 1, duration: 0.3 });
+window.__timelines["profil-radari"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Aradığımız Profil" text="[Aradığımız profilin radar grafiği](#profil-radari). En yüksek ağırlık [hız](#radar-hiz) özelliğinde. Hemen ardından [pas](#radar-pas) kalitesi geliyor. [Hava topu](#radar-hava) gücü de kritik. [Baskı](#radar-bask) dayanıklılığı ve son olarak [uyum](#radar-uyum) becerisi profili tamamlıyor."/>
+
+<item type="scene" anchor="butce-dagilimi" title="Bütçe Dağılımı" text="Transfer bütçesinin kalemlere göre payı.">
+<item anchor="butce-bonservis" title="Bonservis"/>
+<item anchor="butce-maas" title="Maaş"/>
+<item anchor="butce-menajer" title="Menajer"/>
+<![CDATA[
+<div data-composition-id="butce-dagilimi" data-width="960" data-height="540" style="position:relative;font-family:inherit">
+  <svg viewBox="0 0 960 540" width="960" height="540">
+    <g id="bars" fill="var(--sa)"></g>
+  </svg>
+  <div id="etiketler" style="position:absolute;left:120px;top:420px;font-size:24px;display:flex;gap:120px">
+    <div id="e-bonservis" style="opacity:0.3">Bonservis</div>
+    <div id="e-maas" style="opacity:0.3">Maaş</div>
+    <div id="e-menajer" style="opacity:0.3">Menajer</div>
+  </div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const bars = $("#bars");
+const data = [0.6, 0.3, 0.1];
+const xs = [180, 420, 660];
+const maxH = 280, base = 400;
+const els = data.map((v,i) => {
+  const r = document.createElementNS("http://www.w3.org/2000/svg","rect");
+  r.setAttribute("x", xs[i]); r.setAttribute("width", 140);
+  r.setAttribute("y", base); r.setAttribute("height", 0); r.setAttribute("rx", 8);
+  bars.appendChild(r); return r;
+});
+const p = { v: 0 };
+function draw(k) { els.forEach((r,i) => {
+  const h = maxH * data[i] * k;
+  r.setAttribute("height", h); r.setAttribute("y", base - h);
+}); }
+tl.addLabel("butce-bonservis");
+tl.to(p, { v: 1, duration: 1, ease: "power2.out", onUpdate: () => draw(p.v) });
+tl.to("#e-bonservis", { opacity: 1, duration: 0.3 }, "<");
+tl.addLabel("butce-maas");
+tl.to("#e-maas", { opacity: 1, duration: 0.3 });
+tl.addLabel("butce-menajer");
+tl.to("#e-menajer", { opacity: 1, duration: 0.3 });
+window.__timelines["butce-dagilimi"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Bütçe Dağılımı" text="[Bütçenin dağılımı](#butce-dagilimi). En büyük pay [bonservis](#butce-bonservis) kalemine gidiyor. İkinci sırada [maaş](#butce-maas) yükümlülüğü var. Ve küçük ama önemli bir pay da [menajer](#butce-menajer) ücretlerine ayrılıyor."/>
+
+<item type="code" anchor="eleme-filtresi" title="Veriyle Eleme Filtresi" text="Aday havuzunu kısa listeye indiren basit bir filtre." language="javascript" filename="eleme.js"><![CDATA[
+function kisaListe(adaylar) {
+  const esik = { hiz: 32, pas: 85, hava: 65 };
+  return adaylar.filter(a =>
+    a.yas <= 26 &&
+    a.hiz >= esik.hiz &&
+    a.pas >= esik.pas &&
+    a.hava >= esik.hava
+  );
+}
+const liste = kisaListe(adaylar);
+]]></item>
+<say lang="tr-TR" title="Veriyle Eleme Filtresi" text="[Eleme filtresi](#eleme-filtresi) aday havuzunu daraltıyor. Fonksiyon [bir eşik nesnesi tanımlar](#eleme-filtresi:L2 'const esik') ve hız, pas, hava topu değerlerini belirler. Ardından [adayları filtreler](#eleme-filtresi:L3 'return adaylar.filter') ve yaş ile eşik koşullarını uygular. Sonuçta [kısa liste oluşturulur](#eleme-filtresi:L10 'const liste')."/>
+
+<item layout="cards" anchor="pazarlik-ipuclari" title="Pazarlıkta Dikkat" text="Masa başında işi kolaylaştıran üç kural.">
+<item anchor="ipucu-alternatif" title="Alternatif hazır tut" text="Tek adaya bağlı kalma, elini güçlendir."/>
+<item anchor="ipucu-odeme" title="Ödeme planı sun" text="Taksit ve bonus maddeleriyle esneklik sağla."/>
+<item anchor="ipucu-sessizlik" title="Sessizliği kullan" text="İlk teklifi hemen yükseltme, bekle."/>
+</item>
+<say lang="tr-TR" title="Pazarlıkta Dikkat" text="[Pazarlık ipuçları](#pazarlik-ipuclari). Birincisi, her zaman [alternatif bir aday hazır tut](#ipucu-alternatif). İkincisi, kulübe [esnek bir ödeme planı sun](#ipucu-odeme). Üçüncüsü, masada [sessizliği kullan](#ipucu-sessizlik) ve ilk teklifi hemen yükseltme."/>
+
+<followup prompt="Sol stoper için scout raporunda hangi metrikler öne çıkmalı?"/>
+<followup prompt="Kiralama ve satın alma seçenekleri bütçeyi nasıl etkiler?"/>

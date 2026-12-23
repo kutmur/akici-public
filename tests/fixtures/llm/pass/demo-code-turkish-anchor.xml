@@ -1,0 +1,15 @@
+<!-- model: hand-reconstructed | date: 2026-12-08 | source: demo failure, code slide with Turkish anchor, stray bracket, wrong line ranges -->
+<item anchor="giris" title="Kütle Hesabı" text="Basit bir kütle hesabı."></item>
+<say lang="tr-TR" title="Kütle Hesabı" text="[Kütle hesabı](#giris) için küçük bir örnek var."/>
+
+<item type="code" anchor="kütle-hesabi" title="Kütle Hesabı Kodu" text="Yoğunluk ve hacimden kütle." language="python" filename="kutle.py"><![CDATA[
+yogunluk = 2.7
+hacim = 4.0
+kutle = yogunluk * hacim
+print(kutle)
+]]></item>
+<say lang="tr-TR" title="Kütle Hesabı Kodu" text="[Bu kod](#kütle-hesabi) kütleyi hesaplar. [Bu kod] önce değerleri verir, sonra [çarpım](#kütle-hesabi:L1-L3) yapılır."/>
+
+<followup prompt="Yoğunluk nedir?"/>
+<followup prompt="Hacim nasıl ölçülür?"/>
+<followup prompt="Üçüncü soru"/>

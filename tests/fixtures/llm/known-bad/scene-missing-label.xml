@@ -1,0 +1,15 @@
+<!-- model: hand-reconstructed | date: 2026-12-08 | source: known-bad, scene step without timeline label -->
+<item type="scene" anchor="sahne" title="Sahne" text="Bir sahne.">
+<item anchor="adim-bir" title="Adim"/>
+<![CDATA[
+<div data-composition-id="sahne" data-width="960" data-height="540"><div id="a">x</div></div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.from("#a", { opacity: 0, duration: 1 }, 0);
+window.__timelines["sahne"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Sahne" text="[Sahne](#sahne) basliyor. [Adim](#adim-bir) gorunur."/>
+<followup prompt="Bir"/>
+<followup prompt="Iki"/>

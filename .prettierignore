@@ -1,0 +1,13 @@
+dist
+node_modules
+public
+export
+out
+explainers
+package-lock.json
+*.xml
+*.md
+drizzle
+drizzle-contract
+dist-server
+.claude

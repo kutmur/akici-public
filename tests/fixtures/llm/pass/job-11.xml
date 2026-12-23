@@ -1,0 +1,82 @@
+<!-- model: unknown | date: 2026-11-29 | source: out/jobs explainer.xml (post-normalization) -->
+<item anchor="intro" title="Sunumun Sonunda Enerjiyi Geri Kazanmak" text="Yorgun bir topluluğu son anda canlandırmanın yolları"></item>
+<say lang="tr-TR" title="Sunumun Sonunda Enerjiyi Geri Kazanmak" text="[Sunumun Sonunda Enerjiyi Geri Kazanmak](#intro). Uzun bir sunumun sonuna doğru dinleyicilerin gözleri kapanmaya başlar. Birkaç basit teknikle bu yorgunluğu canlı bir merak duygusuna dönüştürebilirsiniz."/>
+
+<item layout="cards" anchor="teknikler" title="Dört Etkili Teknik" text="Son bölümü canlandıran pratik yöntemler">
+<item anchor="soru-sor" title="Soruyu Onlara Sor" text="Cevabı siz vermeyin; topluluğa sorun ve kısa bir tartışma başlatın."/>
+<item anchor="ikili-paylas" title="İkili Paylaşım" text="Komşunuzla 30 saniye paylaşın deyin; ses ve hareket odayı ısıtır."/>
+<item anchor="canli-ornek" title="Canlı Örnek" text="Soyut anlatım yerine hemen gösterilebilir bir örnek yapın."/>
+<item anchor="geri-sayim" title="Kısa Geri Sayım" text="Sonu bir sayaçla bitirin; merak ve tempo birlikte yükselir."/>
+</item>
+<say lang="tr-TR" title="Dört Etkili Teknik" text="[Dört Etkili Teknik](#teknikler). [Soruyu onlara sor](#soru-sor) tekniğinde cevabı siz vermezsiniz, topluluk kendi cevabını arar. [İkili paylaşım](#ikili-paylas) ile herkes birkaç saniyeliğine de olsa konuşur ve hareket eder. [Canlı örnek](#canli-ornek) soyut fikirleri elle tutulur hale getirir. Son olarak [kısa geri sayım](#geri-sayim) dikkati zirveye taşır."/>
+
+<item type="scene" anchor="enerji-egrisi" title="Enerji Eğrisi" text="Sunum boyunca dikkatin düşüşü ve son bölümde yükselişi">
+<item anchor="dusus" title="Dikkat düşer"/>
+<item anchor="kanca" title="Kanca atılır"/>
+<item anchor="yukselis" title="Enerji yükselir"/>
+<![CDATA[
+<div data-composition-id="enerji-egrisi" data-width="960" data-height="540">
+  <div style="position:absolute;left:60px;top:40px;font-size:28px;color:var(--sa)">Dikkat Eğrisi</div>
+  <svg viewBox="0 0 960 540" width="960" height="540" style="position:absolute;left:0;top:0">
+    <line x1="80" y1="460" x2="880" y2="460" stroke="var(--sa)" stroke-width="2" opacity="0.4"/>
+    <line x1="80" y1="460" x2="80" y2="90" stroke="var(--sa)" stroke-width="2" opacity="0.4"/>
+    <path id="curve" d="M80 120 C260 140 420 380 560 400 C640 410 660 200 760 140 L860 120" fill="none" stroke="var(--sa)" stroke-width="6" stroke-linecap="round"/>
+    <circle id="dot" cx="80" cy="120" r="10" fill="var(--sa)"/>
+  </svg>
+  <div id="etiket" style="position:absolute;left:600px;top:300px;font-size:22px;color:var(--sa)">Son bölüm</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const path = $("#curve");
+const len = path.getTotalLength();
+gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+tl.addLabel("dusus");
+tl.to(path, { strokeDashoffset: len * 0.62, duration: 1.4, ease: "power1.inOut" });
+tl.addLabel("kanca");
+tl.to("#dot", { duration: 0.6, ease: "none", motionPath: { path: "#curve", start: 0, end: 0.62 } });
+tl.to("#etiket", { opacity: 1, duration: 0.4, scale: 1.2, transformOrigin: "left center" });
+tl.addLabel("yukselis");
+tl.to(path, { strokeDashoffset: 0, duration: 1.2, ease: "power2.out" });
+tl.to("#dot", { duration: 1.2, ease: "power2.out", motionPath: { path: "#curve", start: 0.62, end: 1 } });
+window.__timelines["enerji-egrisi"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Enerji Eğrisi" text="[Enerji Eğrisi](#enerji-egrisi). Sunumun ortasında [dikkat düşer](#dusus) ve eğri aşağı iner. Son bölümde bir [kanca atılır](#kanca) ve seyirci yeniden bağlanır. Ardından [enerji yükselir](#yukselis) ve sunum güçlü bir finalle kapanır."/>
+
+<item layout="ol" anchor="final-plani" title="Güçlü Bir Final Planı" text="Son beş dakikayı adım adım kurgulayın">
+<item anchor="adim-bir" title="Tek cümlelik özet" text=""/>
+<item anchor="adim-iki" title="Topluluğa tek soru" text=""/>
+<item anchor="adim-uc" title="Kısa ikili paylaşım" text=""/>
+<item anchor="adim-dort" title="Tek bir çağrı" text=""/>
+</item>
+<say lang="tr-TR" title="Güçlü Bir Final Planı" text="[Güçlü Bir Final Planı](#final-plani). Önce [tek cümlelik özet](#adim-bir) ile ana fikri hatırlatın. Sonra [topluluğa tek soru](#adim-iki) sorun. Ardından [kısa ikili paylaşım](#adim-uc) ile odayı hareket ettirin. Ve [tek bir çağrı](#adim-dort) ile bitirin; seyirci ne yapacağını bilerek çıksın."/>
+
+<item type="scene" anchor="sayac" title="Geri Sayım" text="Son saniyelerde tempoyu yükselten sayaç">
+<item anchor="say-basla" title="Sayaç başlar"/>
+<item anchor="hizlan" title="Tempo artar"/>
+<item anchor="final" title="Final vurgusu"/>
+<![CDATA[
+<div data-composition-id="sayac" data-width="960" data-height="540">
+  <div id="num" style="position:absolute;left:0;top:180px;width:960px;text-align:center;font-size:160px;color:var(--sa)">3</div>
+  <div id="cizgi" style="position:absolute;left:280px;top:380px;width:400px;height:10px;background:var(--sa);transform-origin:left center"></div>
+  <div id="mesaj" style="position:absolute;left:0;top:420px;width:960px;text-align:center;font-size:28px;color:var(--sa);opacity:0">Şimdi harekete geçin</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const c = { v: 3 };
+gsap.set("#num", { scale: 1 });
+tl.addLabel("say-basla");
+tl.to(c, { v: 2, duration: 0.8, ease: "power1.in", onUpdate: () => ($("#num").textContent = Math.ceil(c.v)) });
+tl.addLabel("hizlan");
+tl.to(c, { v: 0, duration: 1.2, ease: "power3.in", onUpdate: () => ($("#num").textContent = Math.max(0, Math.ceil(c.v))) });
+tl.to("#num", { scale: 1.4, color: "var(--sa)", duration: 0.4 });
+tl.to("#cizgi", { scaleX: 0, duration: 0.6, ease: "power2.in" });
+tl.addLabel("final");
+tl.to("#mesaj", { opacity: 1, y: -20, duration: 0.6, ease: "back.out(2)" });
+window.__timelines["sayac"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Geri Sayım" text="[Geri Sayım](#sayac). [Sayaç başlar](#say-basla) ve üçten geriye doğru iner. [Tempo artar](#hizlan) ve rakamlar hızla düşer. Son anda [final vurgusu](#final) belirir ve seyirciye net bir mesaj verir."/>
+
+<followup prompt="Sunum sırasında dikkat düşerse ne yapmalıyım?"/>
+<followup prompt="Kısa bir sunum için hangi teknik en uygundur?"/>

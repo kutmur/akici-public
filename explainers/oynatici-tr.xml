@@ -1,0 +1,20 @@
+<item anchor="intro" title="Oynatıcı Türkçe konuşuyor" text="Aynı işaretleme, başka bir dil: ses, kelime zamanları ve görseller yine birlikte ilerler."></item>
+<say lang="tr-TR" title="Oynatıcı Türkçe konuşuyor" text="[Bu kısa anlatım](#intro) oynatıcının Türkçe de konuşabildiğini gösteriyor. Sesi çevrimdışı bir Windows sesi okuyor."/>
+
+<item layout="cards" anchor="adimlar" title="Bir satırın yolculuğu" text="Her anlatım satırı üç adımdan geçer.">
+<item anchor="a-metin" title="Metin" text="Yazar anlatımı yazar ve görsellere bağlantılar ekler."/>
+<item anchor="a-ses" title="Ses" text="Bir ses satırı okur ve her kelimeye bir zaman verir."/>
+<item anchor="a-zaman" title="Zaman çizelgesi" text="Bağlantılar, söylendikleri anda tetiklenen işaretlere dönüşür."/>
+</item>
+<say lang="tr-TR" title="Bir satırın yolculuğu" text="[Her satır üç adımdan geçer](#adimlar). [Önce metin yazılır](#a-metin) ve görsellere bağlanır. [Sonra bir ses onu okur](#a-ses) ve her kelimenin ne zaman söylendiğini kaydeder. [Son olarak her bağlantı, söylendiği anda tetiklenen bir işarete dönüşür](#a-zaman)."/>
+
+<item type="code" anchor="isaret" title="Bir işaretin zamanı" text="İşaret, bağlantının ilk kelimesiyle aynı anda tetiklenir." language="typescript" filename="cue.ts"><![CDATA[
+function cueFor(say: SayTrack, link: Link): Cue {
+  const word = say.words[link.word];
+  return { t: word.start, anchor: link.anchor };
+}
+]]></item>
+<say lang="tr-TR" title="Bir işaretin zamanı" text="[Bir işaretin zamanı](#isaret) tek satırda belli olur. Fonksiyon [bağlantının ilk kelimesini bulur](#isaret:L2 'say.words[link.word]') ve [o kelimenin başlangıç zamanını](#isaret:L3 'word.start') işaretin zamanı yapar. Böylece görsel, kelime söylendiği anda değişir."/>
+
+<followup prompt="Başka hangi diller için çevrimdışı ses var?"/>
+<followup prompt="Kelime zamanları sesle nasıl eşleşiyor?"/>

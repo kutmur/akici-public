@@ -1,0 +1,2 @@
+ALTER TABLE "jobs" ADD COLUMN "heartbeat_at" timestamp with time zone;--> statement-breakpoint
+CREATE INDEX "jobs_heartbeat_idx" ON "jobs" USING btree ("status","heartbeat_at") WHERE "jobs"."status" not in ('ready', 'failed');

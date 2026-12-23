@@ -1,0 +1,92 @@
+<!-- model: unknown | date: 2026-11-30 | source: out/jobs explainer.xml (post-normalization) -->
+<item anchor="intro" title="Neden Güneş Kremi Sürmeliyim?" text="Güneşten gelen görünmez ışınlara karşı cildimizi korumanın basit ama güçlü yolları"></item>
+<say lang="tr-TR" title="Neden Güneş Kremi Sürmeliyim?" text="[Neden güneş kremi sürmeliyim?](#intro) Güneş, hayat veren bir yıldız ama ışınları cildimiz için her zaman dost değil. Bu sunumda güneş kreminin neden bu kadar önemli olduğunu ve cildimizi nasıl koruduğunu adım adım göreceğiz."/>
+
+<item layout="cards" anchor="zararlar" title="Güneşin Cilde Etkileri" text="Korunmadığımızda güneş ışınları cildimizde neler yapar?">
+<item anchor="uv-isinlari" title="UV Işınları" text="Güneşten gelen ultraviyole ışınlar cildin derin katmanlarına kadar işler."/>
+<item anchor="erken-yaslanma" title="Erken Yaşlanma" text="Kırışıklık, leke ve cilt elastikiyetinin kaybı en sık görülen sonuçtur."/>
+<item anchor="cilt-kanseri" title="Cilt Kanseri Riski" text="Uzun süre korunmasız kalmak cilt kanseri riskini artırır."/>
+</item>
+<say lang="tr-TR" title="Güneşin Cilde Etkileri" text="[Güneşin cilde etkileri](#zararlar) Korunmadığımızda güneş ışınları cildimizde ciddi hasarlara yol açabilir. [UV ışınları](#uv-isinlari) derinlere işler. [Erken yaşlanma](#erken-yaslanma) kırışıklık ve lekelerle kendini gösterir. Ve en önemlisi, [cilt kanseri riski](#cilt-kanseri) uzun vadede artar."/>
+
+<item type="scene" anchor="uv-kalkan" title="Güneş Kremi Bir Kalkandır" text="Krem cilde ulaşan zararlı ışınları nasıl engeller?">
+<item anchor="gunes-enerjisi" title="Güneş Işınları"/>
+<item anchor="kalkan" title="Koruma Kalkanı"/>
+<item anchor="korunan-cilt" title="Korunan Cilt"/>
+<![CDATA[
+<div data-composition-id="uv-kalkan" data-width="960" data-height="540" style="position:relative;overflow:hidden">
+  <svg viewBox="0 0 960 540" width="960" height="540" style="position:absolute;left:0;top:0">
+    <circle cx="120" cy="120" r="60" fill="var(--sa)" opacity="0.9"/>
+    <g id="rays" stroke="var(--sa)" stroke-width="4" stroke-linecap="round"></g>
+    <rect id="shield" x="470" y="90" width="26" height="360" rx="13" fill="var(--sb)"/>
+    <ellipse id="skin" cx="760" cy="270" rx="150" ry="90" fill="var(--sc)" opacity="0.85"/>
+    <text x="760" y="410" text-anchor="middle" font-size="26" fill="var(--sa)">Cilt</text>
+  </svg>
+  <div id="label" style="position:absolute;left:80px;top:40px;font-size:28px;color:var(--sa)">Güneş Işınları</div>
+</div>
+<style>
+#label { font-weight:600; }
+</style>
+<script>
+const tl = gsap.timeline({ paused: true });
+const rays = $("#rays");
+const rayEls = [];
+for (let i = 0; i < 6; i++) {
+  const y = 150 + i * 50;
+  const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+  line.setAttribute("x1", 190); line.setAttribute("y1", y);
+  line.setAttribute("x2", 440); line.setAttribute("y2", y);
+  rays.appendChild(line); rayEls.push(line);
+}
+gsap.set(rayEls, { opacity: 0 });
+gsap.set("#shield", { scaleY: 0, transformOrigin: "50% 50%" });
+tl.addLabel("gunes-enerjisi");
+tl.to(rayEls, { opacity: 1, stagger: 0.1, duration: 0.4 });
+tl.fromTo(rayEls, { x: -30 }, { x: 0, stagger: 0.08, duration: 0.5 }, "<");
+tl.addLabel("kalkan");
+tl.to("#shield", { scaleY: 1, duration: 0.8, ease: "back.out(1.6)" });
+tl.to("#label", { opacity: 0, duration: 0.3 }, "<");
+tl.addLabel("korunan-cilt");
+tl.to(rayEls, { x: -20, opacity: 0.25, stagger: 0.06, duration: 0.6 });
+tl.to("#skin", { scale: 1.06, duration: 0.6, yoyo: true, repeat: 1, ease: "sine.inOut" }, "<");
+tl.to("#label", { textContent: "Işınlar geri sekiyor", opacity: 1, duration: 0.3 }, "<");
+window.__timelines["uv-kalkan"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Güneş Kremi Bir Kalkandır" text="[Güneş kremi bir kalkandır](#uv-kalkan) [Güneş ışınları](#gunes-enerjisi) cildimize doğru ilerler. [Koruma kalkanı](#kalkan) devreye girdiğinde bu ışınların önünde durur. Sonuçta [korunan cilt](#korunan-cilt) zarar görmez, ışınlar geri seker."/>
+
+<item layout="ol" anchor="dogru-kullanim" title="Doğru Kullanım Adımları" text="Kremden en iyi şekilde yararlanmak için">
+<item anchor="miktar" title="Yeterli miktar" text=""/>
+<item anchor="yirmi-dakika" title="Dışarı çıkmadan 20 dakika önce" text=""/>
+<item anchor="yenile" title="Her 2 saatte bir yenile" text=""/>
+<item anchor="bulutlu-hava" title="Bulutlu havada da kullan" text=""/>
+</item>
+<say lang="tr-TR" title="Doğru Kullanım Adımları" text="[Doğru kullanım adımları](#dogru-kullanim) Kremin işe yaraması için doğru uygulamak gerekir. [Yeterli miktar](#miktar) kullanmak şarttır. [Dışarı çıkmadan yirmi dakika önce](#yirmi-dakika) sürmelisiniz. [Her iki saatte bir yenilemek](#yenile) korumayı sürdürür. Ve [bulutlu havada da kullanmak](#bulutlu-hava) gerekir, çünkü ışınlar bulutların arasından geçer."/>
+
+<item type="scene" anchor="gunluk-koruma" title="Günlük Koruma Alışkanlığı" text="Küçük bir alışkanlık, uzun vadede büyük fark yaratır">
+<item anchor="sayac" title="Korunan Gün Sayısı"/>
+<item anchor="ilerleme" title="İlerleme Çubuğu"/>
+<![CDATA[
+<div data-composition-id="gunluk-koruma" data-width="960" data-height="540" style="position:relative">
+  <div id="num" style="position:absolute;left:80px;top:70px;font-size:96px;font-weight:700;color:var(--sa)">0</div>
+  <div style="position:absolute;left:80px;top:190px;font-size:28px;color:var(--sa)">korunan gün</div>
+  <div style="position:absolute;left:80px;top:320px;width:800px;height:36px;background:var(--sc);border-radius:18px;overflow:hidden">
+    <div id="bar" style="width:0%;height:100%;background:var(--sb);border-radius:18px"></div>
+  </div>
+  <div id="msg" style="position:absolute;left:80px;top:390px;font-size:26px;color:var(--sa);opacity:0">Her gün küçük bir adım, büyük bir koruma!</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const c = { v: 0 };
+tl.addLabel("sayac");
+tl.to(c, { v: 365, duration: 1.6, ease: "power2.out", onUpdate: () => ($("#num").textContent = Math.round(c.v)) });
+tl.addLabel("ilerleme");
+tl.to("#bar", { width: "100%", duration: 1.4, ease: "power2.inOut" });
+tl.to("#msg", { opacity: 1, y: -10, duration: 0.6 }, "-=0.4");
+window.__timelines["gunluk-koruma"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Günlük Koruma Alışkanlığı" text="[Günlük koruma alışkanlığı](#gunluk-koruma) Güneş kremi sürmek bir alışkanlık haline geldiğinde yıl boyunca [korunan gün sayısı](#sayac) üç yüz altmış beşe ulaşır. [İlerleme çubuğu](#ilerleme) dolarken şunu unutmayın: her gün küçük bir adım, büyük bir koruma demektir."/>
+
+<followup prompt="Güneş kremi seçerken SPF değeri neden önemlidir?"/>
+<followup prompt="Çocuklar için güneş kremi kullanımında nelere dikkat etmeliyim?"/>

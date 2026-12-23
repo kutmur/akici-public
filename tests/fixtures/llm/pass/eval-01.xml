@@ -1,0 +1,40 @@
+<!-- model: gemini-3.1-flash-lite | date: 2026-12-08 | source: out/eval raw model output (prompt 01) -->
+<item anchor="intro" title="Heceleme Kuralları" text="Türkçede sözcüklerin hecelerine nasıl ayrıldığını öğrenin."></item>
+<say lang="tr-TR" title="Heceleme Kuralları" text="[Heceleme Kuralları](#intro) ile Türkçede sözcüklerin hece yapısını keşfediyoruz."/>
+
+<item layout="ol" anchor="heceleme-kurallari" title="Temel Kurallar" text="Sözcükleri hecelerken dikkat etmeniz gereken adımlar.">
+<item anchor="unlu-kurali" title="Ünlü Kuralı" text="Her hecede mutlaka bir ünlü harf bulunur."/>
+<item anchor="unsuz-kurali" title="Ünsüz Kuralı" text="Bir hece ünsüzle başlar, genellikle ünlü ile biter."/>
+</item>
+<say lang="tr-TR" title="Temel Kurallar" text="[Temel kurallar](#heceleme-kurallari) listemiz iki ana adımdan oluşur. [Birinci adım](#unlu-kurali), her hecenin bir ünlü barındırmasıdır. [İkinci adım](#unsuz-kurali) ise ünsüz harflerin hece başında yer almasıdır."/>
+
+<item type="scene" anchor="gorsel-heceleme" title="Sözcük Analizi" text="Kelimelerin hecelere dönüşümü.">
+<item anchor="kelime" title="Kelime" text="Kitaplık sözcüğü"/>
+<item anchor="ayirma" title="Heceler" text="Ki-tap-lık"/>
+<![CDATA[
+<div data-composition-id="gorsel-heceleme" data-width="960" data-height="540" style="background:var(--panel); display:flex; justify-content:center; align-items:center;">
+  <div id="word" style="font-size:80px; font-weight:bold; color:var(--sa);">KITAPLIK</div>
+  <div id="syllables" style="font-size:80px; font-weight:bold; color:var(--sb); opacity:0;">KI - TAP - LIK</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.addLabel("kelime");
+tl.to("#word", { scale: 1.2, duration: 0.5 });
+tl.addLabel("ayirma");
+tl.to("#word", { opacity: 0, duration: 0.5 });
+tl.to("#syllables", { opacity: 1, duration: 0.5 });
+window.__timelines["gorsel-heceleme"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Sözcük Analizi" text="[Sözcük analizi](#gorsel-heceleme) ile bir örneği inceleyelim. [Önce kelimemiz](#kelime) ekranda belirir. [Ardından hecelerine](#ayirma) ayrılarak görünür hale gelir."/>
+
+<item type="code" anchor="kod-ornegi" title="Heceleme Mantığı" text="Basit bir heceleme algoritması mantığı." language="javascript" filename="hece.js"><![CDATA[
+function hecele(kelime) {
+  // Ünlüleri bul ve heceyi böl
+  return kelime.match(/[aeıioöuü][^aeıioöuü]*/gi);
+}
+]]></item>
+<say lang="tr-TR" title="Heceleme Mantığı" text="[Heceleme mantığı](#kod-ornegi) için [bu kod bloğu](#kod-ornegi:L3 'kelime.match') ünlüleri temel alarak heceleme işlemini gerçekleştirir."/>
+
+<followup prompt="Türkçede hece sayısı nasıl hesaplanır?"/>
+<followup prompt="Özel isimlerde heceleme kuralı değişir mi?"/>

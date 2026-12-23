@@ -1,0 +1,133 @@
+<!-- model: unknown | date: 2026-11-28 | source: out/jobs explainer.xml (post-normalization) -->
+<item anchor="intro" title="Deprem Nasıl Oluşur?" text="Yer kabuğunun altında biriken enerjinin ani boşalmasıyla oluşan sarsıntıların bilimsel hikâyesi."></item>
+<say lang="tr-TR" title="Deprem Nasıl Oluşur?" text="[Deprem Nasıl Oluşur](#intro)? Bu sunumda yer kabuğunun altında biriken enerjinin nasıl ani bir sarsıntıya dönüştüğünü adım adım göreceğiz."/>
+
+<item type="scene" anchor="levha-hareketi" title="Levhalar Sürekli Hareket Eder" text="Dünya'nın katı dış kabuğu, manto üzerinde yavaşça kayan levhalardan oluşur.">
+<item anchor="levha-kaymasi" title="Levhalar kayar"/>
+<item anchor="gerilim-birikir" title="Gerilim birikir"/>
+<item anchor="kirilma" title="Kayalar kırılır"/>
+<![CDATA[
+<div data-composition-id="levha-hareketi" data-width="960" data-height="540" style="position:relative;overflow:hidden">
+  <svg viewBox="0 0 960 540" width="960" height="540" style="position:absolute;left:0;top:0">
+    <rect x="0" y="300" width="960" height="240" fill="var(--sb)" opacity="0.25"/>
+    <g id="plateA">
+      <rect x="60" y="220" width="380" height="90" rx="10" fill="var(--sa)" opacity="0.85"/>
+      <text x="250" y="275" text-anchor="middle" font-size="24" fill="var(--bg)">Levha A</text>
+    </g>
+    <g id="plateB">
+      <rect x="520" y="220" width="380" height="90" rx="10" fill="var(--sa)" opacity="0.55"/>
+      <text x="710" y="275" text-anchor="middle" font-size="24" fill="var(--bg)">Levha B</text>
+    </g>
+    <path id="fault" d="M480 200 L480 330" stroke="var(--fg)" stroke-width="4" stroke-dasharray="10 8" opacity="0.7"/>
+    <g id="stress" opacity="0">
+      <circle cx="440" cy="260" r="10" fill="var(--sa)"/>
+      <circle cx="520" cy="260" r="10" fill="var(--sa)"/>
+      <path d="M455 260 L505 260" stroke="var(--sa)" stroke-width="5"/>
+    </g>
+  </svg>
+  <div id="label" style="position:absolute;left:60px;top:70px;font-size:34px;color:var(--fg)">Levhalar yavaşça kayar</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.addLabel("levha-kaymasi");
+tl.to("#plateA", { x: 40, duration: 1.6, ease: "power1.inOut" });
+tl.to("#plateB", { x: -40, duration: 1.6, ease: "power1.inOut" }, "<");
+tl.addLabel("gerilim-birikir");
+tl.to("#stress", { opacity: 1, duration: 0.6 });
+tl.fromTo("#stress", { scale: 0.6, transformOrigin: "480px 260px" }, { scale: 1.4, duration: 1.2, ease: "power2.in" });
+tl.to("#label", { opacity: 0, duration: 0.3 }, "<");
+tl.addLabel("kirilma");
+tl.to("#fault", { strokeWidth: 9, opacity: 1, duration: 0.4 });
+tl.to("#plateA", { x: 70, rotation: -2, duration: 0.5, ease: "power3.out" });
+tl.to("#plateB", { x: -70, rotation: 2, duration: 0.5, ease: "power3.out" }, "<");
+tl.to("#stress", { opacity: 0, duration: 0.3 }, "<");
+window.__timelines["levha-hareketi"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Levhalar Sürekli Hareket Eder" text="[Levhalar Sürekli Hareket Eder](#levha-hareketi). Dünya'nın dış kabuğu dev levhalardan oluşur ve bu [levhalar kayar](#levha-kaymasi). Birbirine sürtünen kenarlarda [gerilim birikir](#gerilim-birikir). Bu gerilim dayanma sınırını aşınca [kayalar kırılır](#kirilma) ve enerji bir anda boşalır."/>
+
+<item type="scene" anchor="enerji-dongusu" title="Enerji Nasıl Birikir ve Boşalır?" text="Odak noktasındaki gerilim birikimi ve ani boşalma grafiği.">
+<item anchor="birikim" title="Gerilim artar"/>
+<item anchor="esik" title="Kırılma eşiği"/>
+<item anchor="bosalma" title="Ani boşalma"/>
+<![CDATA[
+<div data-composition-id="enerji-dongusu" data-width="960" data-height="540" style="position:relative;overflow:hidden">
+  <svg viewBox="0 0 960 540" width="960" height="540" style="position:absolute;left:0;top:0">
+    <line x1="80" y1="440" x2="880" y2="440" stroke="var(--fg)" stroke-width="2" opacity="0.4"/>
+    <line x1="80" y1="440" x2="80" y2="80" stroke="var(--fg)" stroke-width="2" opacity="0.4"/>
+    <line id="thresh" x1="80" y1="160" x2="880" y2="160" stroke="var(--sa)" stroke-width="2" stroke-dasharray="8 8" opacity="0.6"/>
+    <path id="curve" d="M80 440 L240 380 L400 300 L560 200 L660 150" fill="none" stroke="var(--sa)" stroke-width="6" stroke-linecap="round"/>
+    <path id="drop" d="M660 150 L700 420" fill="none" stroke="var(--fg)" stroke-width="5" stroke-linecap="round" opacity="0"/>
+    <circle id="dot" cx="660" cy="150" r="10" fill="var(--sa)" opacity="0"/>
+  </svg>
+  <div style="position:absolute;left:100px;top:100px;font-size:22px;color:var(--fg);opacity:0.7">Enerji</div>
+  <div style="position:absolute;left:700px;top:120px;font-size:20px;color:var(--sa)">Eşik</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const curve = $("#curve");
+const len = curve.getTotalLength();
+gsap.set(curve, { strokeDasharray: len, strokeDashoffset: len });
+tl.addLabel("birikim");
+tl.to(curve, { strokeDashoffset: 0, duration: 2, ease: "power1.inOut" });
+tl.addLabel("esik");
+tl.fromTo("#thresh", { opacity: 0 }, { opacity: 1, duration: 0.6 });
+tl.to("#dot", { opacity: 1, duration: 0.2 }, "<");
+tl.addLabel("bosalma");
+tl.to("#drop", { opacity: 1, duration: 0.5, ease: "power3.in" });
+tl.to("#dot", { attr: { cy: 420, cx: 700 }, duration: 0.5, ease: "power3.in" }, "<");
+tl.to("#drop", { opacity: 0.15, duration: 0.4 });
+window.__timelines["enerji-dongusu"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Enerji Nasıl Birikir ve Boşalır?" text="[Enerji Nasıl Birikir ve Boşalır](#enerji-dongusu). Kayaların esnekliği sayesinde [gerilim artar](#birikim). Gerilim [kırılma eşiğine](#esik) ulaştığında kayalar dayanamaz. Sonuçta [ani boşalma](#bosalma) olur ve deprem dalgaları yayılır."/>
+
+<item type="scene" anchor="dalga-yayilimi" title="Sismik Dalgalar Yayılır" text="Odaktan çıkan dalgaların yeryüzüne ulaşması.">
+<item anchor="odak" title="Odak noktası"/>
+<item anchor="dalgalar" title="Dalgalar yayılır"/>
+<item anchor="yuzey" title="Yüzeye ulaşır"/>
+<![CDATA[
+<div data-composition-id="dalga-yayilimi" data-width="960" data-height="540" style="position:relative;overflow:hidden">
+  <svg viewBox="0 0 960 540" width="960" height="540" style="position:absolute;left:0;top:0">
+    <rect x="0" y="0" width="960" height="200" fill="var(--sb)" opacity="0.2"/>
+    <line x1="0" y1="200" x2="960" y2="200" stroke="var(--fg)" stroke-width="3" opacity="0.6"/>
+    <text x="40" y="180" font-size="20" fill="var(--fg)" opacity="0.6">Yeryüzü</text>
+    <circle id="focus" cx="480" cy="420" r="12" fill="var(--sa)"/>
+    <text x="480" y="470" text-anchor="middle" font-size="20" fill="var(--sa)">Odak</text>
+    <g id="rings" fill="none" stroke="var(--sa)" stroke-width="3">
+      <circle cx="480" cy="420" r="10"/>
+      <circle cx="480" cy="420" r="10"/>
+      <circle cx="480" cy="420" r="10"/>
+    </g>
+    <g id="epicenter" opacity="0">
+      <circle cx="480" cy="200" r="14" fill="var(--fg)"/>
+      <text x="480" y="170" text-anchor="middle" font-size="20" fill="var(--fg)">Merkez üssü</text>
+    </g>
+  </svg>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.addLabel("odak");
+tl.from("#focus", { scale: 0, transformOrigin: "480px 420px", duration: 0.6, ease: "back.out(2)" });
+tl.addLabel("dalgalar");
+const rings = gsap.utils.toArray("#rings circle");
+rings.forEach((r, i) => {
+  tl.fromTo(r, { attr: { r: 10 }, opacity: 1 }, { attr: { r: 260 }, opacity: 0, duration: 1.8, ease: "power1.out" }, 0.6 + i * 0.5);
+});
+tl.addLabel("yuzey");
+tl.to("#epicenter", { opacity: 1, duration: 0.6, ease: "back.out(1.7)" });
+tl.to("#focus", { scale: 1.4, duration: 0.3, yoyo: true, repeat: 1 });
+window.__timelines["dalga-yayilimi"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Sismik Dalgalar Yayılır" text="[Sismik Dalgalar Yayılır](#dalga-yayilimi). Kırılma yerine [odak noktası](#odak) denir. Buradan [dalgalar yayılır](#dalgalar) ve her yöne doğru hızla ilerler. Dalgalar [yüzeye ulaşır](#yuzey) ve tam üstteki noktada merkez üssü olarak algılanır."/>
+
+<item layout="cards" anchor="olcum" title="Depremi Nasıl Ölçeriz?" text="Bilim insanları depremleri büyüklük ve şiddetle değerlendirir.">
+<item anchor="buyukluk" title="Büyüklük (Magnitüd)" text="Depremde açığa çıkan enerji miktarını ölçer. Logaritmiktir; her birim yaklaşık 32 kat enerji demektir."/>
+<item anchor="siddet" title="Şiddet" text="Sarsıntının bir yerdeki etkisini ve hasarı gösterir. Aynı deprem farklı yerlerde farklı şiddet yaşatır."/>
+<item anchor="sismograf" title="Sismograf" text="Yer hareketini kaydeden cihazdır. Sismogram adı verilen izlerle depremin derinliği ve yeri belirlenir."/>
+</item>
+<say lang="tr-TR" title="Depremi Nasıl Ölçeriz?" text="[Depremi Nasıl Ölçeriz](#olcum)? Bilim insanları iki temel kavramı kullanır. [Büyüklük](#buyukluk), açığa çıkan enerjiyi ölçer ve logaritmiktir. [Şiddet](#siddet) ise sarsıntının bir yerde yarattığı etkiyi gösterir. [Sismograf](#sismograf) adlı cihazlar yer hareketini kaydederek depremin yerini ve derinliğini belirlemeye yardımcı olur."/>
+
+<followup prompt="Depreme dayanıklı bina nasıl tasarlanır?"/>
+<followup prompt="Deprem öncesinde alınması gereken önlemler nelerdir?"/>

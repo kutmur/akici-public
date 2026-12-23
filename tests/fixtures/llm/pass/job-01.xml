@@ -1,0 +1,64 @@
+<!-- model: unknown | date: 2026-11-28 | source: out/jobs explainer.xml (post-normalization) -->
+<item anchor="intro" title="Solana Ağı Diğer Ağlardan Nasıl Ayrılır?" text="Solana'nın diğer blok zincirlerinden temel farklarını adım adım keşfedelim."></item>
+<say lang="tr-TR" title="Solana Ağı Diğer Ağlardan Nasıl Ayrılır?" text="[Solana Ağı Diğer Ağlardan Nasıl Ayrılır](#intro). Bu sunumda Solana'nın diğer blok zincirlerinden ayrılan temel özelliklerini inceleyeceğiz. Hız, mimari, konsensüs ve maliyet açısından farkları adım adım göreceğiz."/>
+
+<item type="scene" anchor="hiz-karsilastirma" title="İşlem Hızı Karşılaştırması" text="Saniyedeki işlem sayısı bakımından ağların karşılaştırması.">
+<item anchor="bar-solana" title="Solana yükseliyor"/>
+<item anchor="bar-diger" title="Diğer ağlar"/>
+<item anchor="sayac" title="Sayaç artıyor"/>
+<![CDATA[
+<div data-composition-id="hiz-karsilastirma" data-width="960" data-height="540">
+  <div style="position:absolute;left:60px;top:40px;font-size:30px;color:var(--sa)">Saniyedeki İşlem (TPS)</div>
+  <div id="solana-bar" style="position:absolute;left:120px;top:420px;width:140px;height:0;background:var(--sa);border-radius:8px 8px 0 0"></div>
+  <div id="eth-bar" style="position:absolute;left:400px;top:420px;width:140px;height:0;background:var(--line);border-radius:8px 8px 0 0"></div>
+  <div id="btc-bar" style="position:absolute;left:680px;top:420px;width:140px;height:0;background:var(--ink-soft);border-radius:8px 8px 0 0"></div>
+  <div style="position:absolute;left:150px;top:450px;font-size:18px">Solana</div>
+  <div style="position:absolute;left:435px;top:450px;font-size:18px">Ethereum</div>
+  <div style="position:absolute;left:715px;top:450px;font-size:18px">Bitcoin</div>
+  <div id="num" style="position:absolute;left:120px;top:300px;font-size:56px;color:var(--sa)">0</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.addLabel("bar-solana");
+tl.to("#solana-bar", { height: 300, duration: 1, ease: "power2.out" });
+const c = { v: 0 };
+tl.to(c, { v: 65000, duration: 1, onUpdate: () => ($("#num").textContent = Math.round(c.v).toLocaleString("tr-TR") + " TPS") });
+tl.addLabel("bar-diger");
+tl.to("#eth-bar", { height: 30, duration: 0.8, ease: "power2.out" });
+tl.to("#btc-bar", { height: 14, duration: 0.8, ease: "power2.out" }, "<");
+tl.addLabel("sayac");
+tl.fromTo("#num", { scale: 1 }, { scale: 1.15, duration: 0.4, yoyo: true, repeat: 1 });
+window.__timelines["hiz-karsilastirma"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="İşlem Hızı Karşılaştırması" text="[İşlem Hızı Karşılaştırması](#hiz-karsilastirma). Solana'nın en bilinen farkı hızdır. [Solana çubuğu yükseliyor](#bar-solana) ve saniyede on binlerce işlem kapasitesine ulaşıyor. [Diğer ağlar ise çok daha düşük seviyede kalıyor](#bar-diger). [Sayaç hızla artıyor](#sayac) ve farkı net biçimde gösteriyor."/>
+
+<item layout="cards" anchor="mimari-farklar" title="Mimari Farklar" text="Solana'yı diğer ağlardan ayıran temel tasarım kararları.">
+<item anchor="proof-of-history" title="Proof of History" text="Zaman damgası görevi gören sıralı bir hash zinciri, konsensüs yükünü azaltır."/>
+<item anchor="sealevel" title="Sealevel" text="İşlemleri paralel çalıştıran çok iş parçacıklı çalışma zamanı."/>
+<item anchor="gulf-stream" title="Gulf Stream" text="İşlemleri liderlere önceden ileten bellek havuzu yönetimi."/>
+</item>
+<say lang="tr-TR" title="Mimari Farklar" text="[Mimari Farklar](#mimari-farklar). Solana'nın mimarisi birkaç yenilikçi bileşene dayanır. [Proof of History](#proof-of-history), zaman damgası görevi gören sıralı bir hash zinciridir ve konsensüs yükünü azaltır. [Sealevel](#sealevel), işlemleri paralel çalıştıran çok iş parçacıklı bir çalışma zamanıdır. [Gulf Stream](#gulf-stream) ise işlemleri liderlere önceden ileterek bellek havuzunu yönetir."/>
+
+<item type="code" anchor="paralel-islem" title="Paralel İşlem Mantığı" text="Solana'da işlemlerin paralel yürütülmesini gösteren basit bir örnek." language="javascript" filename="parallel.js"><![CDATA[
+// Her işlem hangi hesaplara dokunacağını önceden bildirir
+const islemler = [
+  { hesap: "A", tutar: 10 },
+  { hesap: "B", tutar: 25 },
+  { hesap: "C", tutar: 5 }
+];
+// Farklı hesaplara dokunan işlemler aynı anda çalışabilir
+const sonuclar = islemler.map((i) => i.hesap + ": " + i.tutar);
+console.log(sonuclar);
+]]></item>
+<say lang="tr-TR" title="Paralel İşlem Mantığı" text="[Paralel İşlem Mantığı](#paralel-islem). Bu kod, Solana'nın paralel yürütme fikrini gösterir. [Her işlem hangi hesaplara dokunacağını önceden bildirir](#paralel-islem:L1 'hesap'). [Farklı hesaplara dokunan işlemler aynı anda çalışabilir](#paralel-islem:L8 'map'). Bu yaklaşım, çakışmayan işlemlerin birbirini beklemeden ilerlemesini sağlar."/>
+
+<item layout="ol" anchor="konsensus-maliyet" title="Konsensüs ve Maliyet" text="Solana'nın konsensüs yaklaşımı ve işlem maliyetleri.">
+<item anchor="tower-bft" title="Tower BFT" text="Proof of History üzerine kurulu, hızlı finality sağlayan konsensüs."/>
+<item anchor="dusuk-ucret" title="Düşük ücretler" text="İşlem ücretleri genellikle bir sentin çok altındadır."/>
+<item anchor="finality" title="Hızlı kesinlik" text="İşlemler saniyeler içinde geri döndürülemez hale gelir."/>
+</item>
+<say lang="tr-TR" title="Konsensüs ve Maliyet" text="[Konsensüs ve Maliyet](#konsensus-maliyet). Solana'nın konsensüs yaklaşımı da farklıdır. [Tower BFT](#tower-bft), Proof of History üzerine kurulu ve hızlı kesinlik sağlayan bir konsensüstür. [Düşük ücretler](#dusuk-ucret) sayesinde işlem maliyetleri genellikle bir sentin çok altındadır. [Hızlı kesinlik](#finality) ile işlemler saniyeler içinde geri döndürülemez hale gelir."/>
+
+<followup prompt="Solana'nın Proof of History mekanizması tam olarak nasıl çalışır?"/>
+<followup prompt="Solana'nın yüksek hızının ödünleşimleri ve dezavantajları nelerdir?"/>

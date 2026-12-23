@@ -1,0 +1,46 @@
+<!-- model: unknown | date: 2026-12-08 | source: out/work/jobs explainer.xml (post-normalization) -->
+<item anchor="intro" title="Kara Deliklerin Oluşumu" text="Evrenin en gizemli yapıları olan kara deliklerin nasıl meydana geldiğini keşfedin."></item>
+<say lang="tr-TR" title="Kara Deliklerin Oluşumu" text="[Kara deliklerin oluşumu](#intro) hakkında temel bilgiler sunuyoruz."/>
+
+<item layout="ol" anchor="olum-sureci" title="Yıldızın Ölümü" text="Devasa bir yıldızın hayatının son aşamaları.">
+<item anchor="yakit-bitimi" title="Yakıtın Tükenmesi" text=""/>
+<item anchor="cekirdek-cokusu" title="Çekirdek Çöküşü" text=""/>
+<item anchor="supernova" title="Süpernova Patlaması" text=""/>
+</item>
+<say lang="tr-TR" title="Yıldızın Ölümü" text="[Yıldızın ölüm süreci](#olum-sureci) üç ana aşamadan oluşur. [Önce yakıt biter](#yakit-bitimi), ardından [çekirdek kendi üzerine çöker](#cekirdek-cokusu) ve son olarak [şiddetli bir süpernova patlaması](#supernova) yaşanır."/>
+
+<item type="scene" anchor="cokus-animasyonu" title="Çekirdek Çöküşü" text="Yıldızın merkezinin yoğunlaşma süreci.">
+<item anchor="yildiz" title="Büyük Yıldız"/>
+<item anchor="kuculme" title="Merkeze Çöküş"/>
+<item anchor="kara-delik" title="Kara Delik"/>
+<![CDATA[
+<div data-composition-id="cokus-animasyonu" data-width="960" data-height="540" style="background:var(--stage); position:relative;">
+  <div id="star" style="width:100px; height:100px; background:var(--sa); border-radius:50%; position:absolute; left:430px; top:220px;"></div>
+</div>
+<style>
+.box { width: 100px; height: 100px; background: var(--sa); }
+</style>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.addLabel("yildiz");
+tl.to("#star", { scale: 1, duration: 1 });
+tl.addLabel("kuculme");
+tl.to("#star", { scale: 0.2, duration: 2, ease: "power2.in" });
+tl.addLabel("kara-delik");
+tl.to("#star", { opacity: 0, scale: 0, duration: 1 });
+window.__timelines["cokus-animasyonu"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Çekirdek Çöküşü" text="[Çekirdek çöküşü animasyonu](#cokus-animasyonu) üzerinde çalışıyoruz. [Büyük yıldız halinden](#yildiz), [hızla merkeze küçülerek](#kuculme) sonunda bir [kara delik oluşumuna](#kara-delik) şahit oluyoruz."/>
+
+<item type="code" anchor="matematiksel-model" title="Schwarzschild Yarıçapı" text="Bir kütlenin kara deliğe dönüşmesi için gereken yarıçap formülü." language="javascript" filename="radius.js"><![CDATA[
+function getRadius(mass) {
+  const G = 6.674e-11;
+  const c = 3e8;
+  return (2 * G * mass) / (c * c);
+}
+]]></item>
+<say lang="tr-TR" title="Schwarzschild Yarıçapı" text="[Matematiksel model](#matematiksel-model) üzerinden, [yarıçapı hesaplayan fonksiyonu](#matematiksel-model:L1 'function getRadius') ve [fiziksel sabitlerin kullanımını](#matematiksel-model:L2 'const G') inceleyebilirsiniz."/>
+
+<followup prompt="Kara deliklerin içinden bilgi çıkabilir mi?"/>
+<followup prompt="Güneş bir kara deliğe dönüşebilir mi?"/>

@@ -1,0 +1,98 @@
+<!-- model: unknown | date: 2026-11-29 | source: out/jobs explainer.xml (post-normalization) -->
+<item anchor="intro" title="Solana Ağı: Hızlı Blokzincir" text="Solana'nın nasıl çalıştığını, onu hızlı yapan teknolojileri ve ekosistemini adım adım inceleyelim."></item>
+<say lang="tr-TR" title="Solana Ağı: Hızlı Blokzincir" text="[Solana Ağı](#intro) hakkında detaylı bir açıklama hazırladım. Yüksek hızıyla öne çıkan bu blokzincirin temel mimarisini, onu hızlı yapan teknolojileri ve ekosistemini birlikte inceleyeceğiz."/>
+
+<item layout="cards" anchor="temel-ozellikler" title="Solana'yı Öne Çıkaran Temel Özellikler" text="Solana'yı diğer blokzincirlerden ayıran dört ana sütun.">
+<item anchor="proof-of-history" title="Tarih Kanıtı" text="Zamanı kriptografik olarak damgalayan Proof of History mekanizması, düğümlerin saat konusunda anlaşmasını sağlar."/>
+<item anchor="yuksek-hiz" title="Yüksek İşlem Hızı" text="Saniyede on binlerce işlem kapasitesi ve saniyenin altında onay süreleri sunar."/>
+<item anchor="dusuk-ucret" title="Düşük İşlem Ücretleri" text="İşlem başına maliyet genellikle bir sentin çok altındadır."/>
+<item anchor="paralel-islem" title="Paralel İşleme" text="Sealevel motoru işlemleri aynı anda, paralel olarak işleyerek ağın verimini artırır."/>
+</item>
+<say lang="tr-TR" title="Solana'yı Öne Çıkaran Temel Özellikler" text="[Temel özellikler](#temel-ozellikler) dört başlıkta toplanır. Önce [Tarih Kanıtı](#proof-of-history) yani Proof of History mekanizması gelir; bu mekanizma zamanı kriptografik olarak damgalar. Ardından [yüksek işlem hızı](#yuksek-hiz) gelir; ağ saniyede on binlerce işlemi kaldırabilir. [Düşük işlem ücretleri](#dusuk-ucret) sayesinde maliyetler bir sentin çok altındadır. Son olarak [paralel işleme](#paralel-islem) yeteneği, işlemlerin aynı anda işlenmesini sağlar."/>
+
+<item type="scene" anchor="hiz-gorseli" title="Solana Hızı Görselleştirildi" text="İşlem hızının büyümesini ve onay süresini canlı bir grafikle izleyin.">
+<item anchor="bar-buyu" title="İşlem Kapasitesi Büyüyor"/>
+<item anchor="onay-sayac" title="Onay Süresi Ölçülüyor"/>
+<item anchor="dalga" title="Paralel İşlem Dalgası"/>
+<![CDATA[
+<div data-composition-id="hiz-gorseli" data-width="960" data-height="540" style="position:relative;overflow:hidden">
+  <div style="position:absolute;left:60px;top:40px;font-size:28px;color:var(--sa)">İşlem Kapasitesi (bin TPS)</div>
+  <svg viewBox="0 0 960 540" width="960" height="540" style="position:absolute;left:0;top:0">
+    <g id="bars"></g>
+    <line x1="60" y1="460" x2="900" y2="460" stroke="var(--sa)" stroke-width="2" opacity="0.4"/>
+  </svg>
+  <div id="onay" style="position:absolute;left:640px;top:40px;font-size:64px;color:var(--sa)">0 ms</div>
+  <div id="onaylbl" style="position:absolute;left:640px;top:120px;font-size:20px;opacity:0.8">onay süresi</div>
+</div>
+<style>
+#bars rect { fill: var(--sa); opacity: 0.85; }
+</style>
+<script>
+const tl = gsap.timeline({ paused: true });
+const vals = [12, 28, 45, 62, 78];
+const g = document.getElementById("bars");
+vals.forEach((v, i) => {
+  const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+  const h = v * 4.5;
+  r.setAttribute("x", 90 + i * 150);
+  r.setAttribute("y", 460 - h);
+  r.setAttribute("width", 90);
+  r.setAttribute("height", h);
+  r.setAttribute("rx", 8);
+  g.appendChild(r);
+});
+gsap.set("#bars rect", { scaleY: 0, transformOrigin: "50% 100%" });
+tl.addLabel("bar-buyu");
+tl.to("#bars rect", { scaleY: 1, duration: 1.2, stagger: 0.15, ease: "back.out(1.6)" });
+tl.addLabel("onay-sayac");
+const c = { v: 400 };
+tl.to(c, { v: 0, duration: 1.2, ease: "power2.out", onUpdate: () => (document.getElementById("onay").textContent = Math.round(c.v) + " ms") });
+tl.addLabel("dalga");
+const wave = document.createElementNS("http://www.w3.org/2000/svg", "path");
+wave.setAttribute("d", "M60 500 Q240 420 420 500 T780 500 T900 500");
+wave.setAttribute("fill", "none");
+wave.setAttribute("stroke", "var(--sa)");
+wave.setAttribute("stroke-width", "5");
+wave.setAttribute("stroke-linecap", "round");
+document.querySelector("svg").appendChild(wave);
+const len = wave.getTotalLength();
+gsap.set(wave, { strokeDasharray: len, strokeDashoffset: len });
+tl.to(wave, { strokeDashoffset: 0, duration: 1.4, ease: "power1.inOut" });
+window.__timelines["hiz-gorseli"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Solana Hızı Görselleştirildi" text="[Bu sahnede](#hiz-gorseli) Solana'nın hızını görselleştiriyoruz. Önce [işlem kapasitesi büyüyor](#bar-buyu); çubuklar yıllar içinde saniyede yetmiş sekiz bin işleme kadar yükseliyor. Ardından [onay süresi ölçülüyor](#onay-sayac); sayaç dört yüz milisaniyeden sıfıra doğru iniyor. Son olarak [paralel işlem dalgası](#dalga) ekranda çiziliyor; bu dalga eşzamanlı işlemlerin akışını temsil ediyor."/>
+
+<item layout="ol" anchor="nasil-calisir" title="Solana'da Bir İşlem Nasıl Gerçekleşir?" text="Kullanıcıdan onaya kadar işlem yaşam döngüsü.">
+<item anchor="imza" title="İşlem Oluşturma ve İmzalama" text=""/>
+<item anchor="gonderim" title="Ağa Gönderim" text=""/>
+<item anchor="dogrulama" title="Doğrulayıcı Kontrolü" text=""/>
+<item anchor="onay" title="Blok Onayı" text=""/>
+</item>
+<say lang="tr-TR" title="Solana'da Bir İşlem Nasıl Gerçekleşir?" text="[İşlem yaşam döngüsü](#nasil-calisir) dört adımdan oluşur. İlk adım [işlem oluşturma ve imzalama](#imza); cüzdanınız işlemi özel anahtarınızla imzalar. İkinci adım [ağa gönderim](#gonderim); işlem bir RPC düğümüne iletilir. Üçüncü adım [doğrulayıcı kontrolü](#dogrulama); doğrulayıcılar işlemin geçerliliğini denetler. Son adım [blok onayı](#onay); işlem bir bloğa eklenip onaylanır."/>
+
+<item type="code" anchor="ornek-kod" title="Basit Bir Solana Transferi" text="JavaScript ile SOL gönderme örneği." language="javascript" filename="transfer.js"><![CDATA[
+import { Connection, Keypair, SystemProgram, Transaction } from "@solana/web3.js";
+const connection = new Connection("https://api.mainnet-beta.solana.com");
+const from = Keypair.generate();
+const to = Keypair.generate();
+const tx = new Transaction().add(
+  SystemProgram.transfer({ fromPubkey: from.publicKey, toPubkey: to.publicKey, lamports: 1000000 })
+);
+tx.recentBlockhash = (await connection.getLatestBlockhash()).blockhash;
+tx.sign(from);
+const signature = await connection.sendRawTransaction(tx.serialize());
+console.log("İşlem gönderildi:", signature);
+]]></item>
+<say lang="tr-TR" title="Basit Bir Solana Transferi" text="[Bu kod örneğinde](#ornek-kod) JavaScript ile basit bir SOL transferi yapıyoruz. Önce [gerekli modülleri içe aktarıyoruz](#ornek-kod:L1 'import'), ardından [ana ağa bir bağlantı kuruyoruz](#ornek-kod:L2 'Connection'). İki [anahtar çifti oluşturuyoruz](#ornek-kod:L3 'Keypair.generate'). Transfer [işlemini oluşturup](#ornek-kod:L5 'Transaction') blok karma değerini ekliyor ve imzalıyoruz. Son olarak işlemi [ağa gönderip](#ornek-kod:L10 'sendRawTransaction') imzayı konsola yazdırıyoruz."/>
+
+<item layout="ul" anchor="ekosistem" title="Solana Ekosistemi ve Kullanım Alanları" text="Ağ üzerinde öne çıkan alanlar.">
+<item anchor="defi" title="Merkeziyetsiz Finans" text=""/>
+<item anchor="nft" title="NFT ve Dijital Varlıklar" text=""/>
+<item anchor="oyun" title="Oyun ve Metaverse" text=""/>
+<item anchor="odeme" title="Hızlı Ödemeler" text=""/>
+</item>
+<say lang="tr-TR" title="Solana Ekosistemi ve Kullanım Alanları" text="[Ekosistem](#ekosistem) oldukça geniştir. [Merkeziyetsiz finans](#defi) uygulamaları düşük ücretlerle öne çıkar. [NFT ve dijital varlıklar](#nft) hızlı basım ve ticaret imkanı sunar. [Oyun ve metaverse](#oyun) projeleri gerçek zamanlı etkileşim için Solana'yı tercih eder. [Hızlı ödemeler](#odeme) ise saniyeler içinde gerçekleşir."/>
+
+<followup prompt="Solana ile Ethereum arasındaki temel farklar nelerdir?"/>
+<followup prompt="Solana ağında doğrulayıcı olmak için neler gerekir?"/>

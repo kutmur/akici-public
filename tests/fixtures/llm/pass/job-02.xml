@@ -1,0 +1,98 @@
+<!-- model: unknown | date: 2026-11-29 | source: out/jobs explainer.xml (post-normalization) -->
+<item anchor="intro" title="Solana: The High-Speed Blockchain" text="An introduction to Solana, one of the fastest and most scalable blockchain networks."></item>
+<say lang="en-US" title="Solana: The High-Speed Blockchain" text="[Welcome to this explainer](#intro) about Solana, a blockchain network known for its incredible speed and low fees. Let's explore how it works and why it stands out."/>
+
+<item layout="cards" anchor="solana-overview" title="What Makes Solana Special" text="Key characteristics of the Solana network.">
+<item anchor="speed-card" title="Blazing Speed" text="Solana can process tens of thousands of transactions per second, far faster than most blockchains."/>
+<item anchor="low-fees-card" title="Low Fees" text="Transaction costs are fractions of a cent, making micro-payments practical."/>
+<item anchor="scalability-card" title="Scalability" text="Designed to scale without sharding or layer-two solutions."/>
+</item>
+<say lang="en-US" title="What Makes Solana Special" text="[Here's an overview](#solana-overview) of what makes Solana special. [First, blazing speed](#speed-card): it processes tens of thousands of transactions per second. [Second, low fees](#low-fees-card): costs are fractions of a cent. [Third, scalability](#scalability-card): it scales without complex layer-two solutions."/>
+
+<item layout="ol" anchor="how-it-works" title="How Solana Works" text="The core innovations behind Solana's performance.">
+<item anchor="proof-history" title="Proof of History" text="A cryptographic clock that timestamps transactions before consensus."/>
+<item anchor="tower-consensus" title="Tower BFT" text="A consensus mechanism optimized for the Proof of History clock."/>
+<item anchor="sealevel" title="Sealevel Runtime" text="Parallel smart contract execution across many cores."/>
+</item>
+<say lang="en-US" title="How Solana Works" text="[Let's walk through how it works](#how-it-works). [Step one, Proof of History](#proof-history): a cryptographic clock that orders transactions before consensus. [Step two, Tower BFT](#tower-consensus): a consensus mechanism built around that clock. [Step three, Sealevel](#sealevel): a runtime that executes smart contracts in parallel."/>
+
+<item type="scene" anchor="transaction-flow" title="Transaction Flow" text="How a transaction travels through the Solana network.">
+<item anchor="submit-step" title="Submit"/>
+<item anchor="order-step" title="Order"/>
+<item anchor="execute-step" title="Execute"/>
+<item anchor="confirm-step" title="Confirm"/>
+<![CDATA[
+<div data-composition-id="transaction-flow" data-width="960" data-height="540">
+  <svg viewBox="0 0 960 540" width="960" height="540">
+    <line x1="130" y1="270" x2="830" y2="270" stroke="var(--sa)" stroke-width="4" stroke-dasharray="8 8" opacity="0.4"/>
+    <circle cx="130" cy="270" r="46" fill="var(--sa)" opacity="0.15"/>
+    <circle cx="363" cy="270" r="46" fill="var(--sa)" opacity="0.15"/>
+    <circle cx="597" cy="270" r="46" fill="var(--sa)" opacity="0.15"/>
+    <circle cx="830" cy="270" r="46" fill="var(--sa)" opacity="0.15"/>
+    <circle id="packet" cx="130" cy="270" r="14" fill="var(--sa)"/>
+  </svg>
+  <div style="position:absolute;left:80px;top:340px;width:100px;text-align:center;font-size:20px">Submit</div>
+  <div style="position:absolute;left:313px;top:340px;width:100px;text-align:center;font-size:20px">Order</div>
+  <div style="position:absolute;left:547px;top:340px;width:100px;text-align:center;font-size:20px">Execute</div>
+  <div style="position:absolute;left:780px;top:340px;width:100px;text-align:center;font-size:20px">Confirm</div>
+  <div id="label" style="position:absolute;left:80px;top:120px;font-size:32px;opacity:0">Transaction submitted</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.addLabel("submit-step");
+tl.fromTo("#packet", { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out" });
+tl.to("#label", { opacity: 1, duration: 0.3 }, "<");
+tl.addLabel("order-step");
+tl.to("#packet", { x: 233, duration: 0.8, ease: "power1.inOut" });
+tl.to("#label", { opacity: 0, duration: 0.2, onComplete: () => ($("#label").textContent = "Ordered by Proof of History") });
+tl.to("#label", { opacity: 1, duration: 0.2 });
+tl.addLabel("execute-step");
+tl.to("#packet", { x: 467, duration: 0.8, ease: "power1.inOut" });
+tl.to("#label", { opacity: 0, duration: 0.2, onComplete: () => ($("#label").textContent = "Executed in parallel") });
+tl.to("#label", { opacity: 1, duration: 0.2 });
+tl.addLabel("confirm-step");
+tl.to("#packet", { x: 700, duration: 0.8, ease: "power1.inOut" });
+tl.to("#label", { opacity: 0, duration: 0.2, onComplete: () => ($("#label").textContent = "Confirmed in under a second") });
+tl.to("#label", { opacity: 1, duration: 0.2 });
+window.__timelines["transaction-flow"] = tl;
+</script>
+]]></item>
+<say lang="en-US" title="Transaction Flow" text="[Watch a transaction flow](#transaction-flow) through the network. [First it is submitted](#submit-step) by a user. [Then it is ordered](#order-step) by the Proof of History clock. [Next it is executed](#execute-step) in parallel by the runtime. [Finally it is confirmed](#confirm-step) in under a second."/>
+
+<item type="scene" anchor="throughput-chart" title="Throughput Comparison" text="Transactions per second compared across major networks.">
+<item anchor="bars-grow" title="Bars"/>
+<item anchor="solana-wins" title="Highlight"/>
+<![CDATA[
+<div data-composition-id="throughput-chart" data-width="960" data-height="540">
+  <div id="title" style="position:absolute;left:80px;top:50px;font-size:34px">Transactions per second</div>
+  <svg viewBox="0 0 960 540" width="960" height="540">
+    <line x1="120" y1="440" x2="880" y2="440" stroke="var(--sa)" stroke-width="2" opacity="0.5"/>
+    <rect id="bar1" x="170" y="440" width="110" height="0" fill="var(--sa)" opacity="0.4"/>
+    <rect id="bar2" x="340" y="440" width="110" height="0" fill="var(--sa)" opacity="0.4"/>
+    <rect id="bar3" x="510" y="440" width="110" height="0" fill="var(--sa)" opacity="0.4"/>
+    <rect id="bar4" x="680" y="440" width="110" height="0" fill="var(--sa)"/>
+  </svg>
+  <div style="position:absolute;left:170px;top:460px;width:110px;text-align:center;font-size:18px">Bitcoin</div>
+  <div style="position:absolute;left:340px;top:460px;width:110px;text-align:center;font-size:18px">Ethereum</div>
+  <div style="position:absolute;left:510px;top:460px;width:110px;text-align:center;font-size:18px">Cardano</div>
+  <div style="position:absolute;left:680px;top:460px;width:110px;text-align:center;font-size:18px">Solana</div>
+  <div id="count" style="position:absolute;left:680px;top:60px;width:110px;text-align:center;font-size:48px;opacity:0">0</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.addLabel("bars-grow");
+tl.to("#bar1", { attr: { y: 432, height: 8 }, duration: 0.5, ease: "power2.out" });
+tl.to("#bar2", { attr: { y: 415, height: 25 }, duration: 0.5, ease: "power2.out" }, "<");
+tl.to("#bar3", { attr: { y: 400, height: 40 }, duration: 0.5, ease: "power2.out" }, "<");
+tl.to("#bar4", { attr: { y: 100, height: 340 }, duration: 1, ease: "power2.out" }, "<");
+tl.addLabel("solana-wins");
+tl.to("#count", { opacity: 1, duration: 0.3 }, "<");
+const c = { v: 0 };
+tl.to(c, { v: 65000, duration: 1, ease: "power2.out", onUpdate: () => ($("#count").textContent = Math.round(c.v).toLocaleString()) }, "<");
+window.__timelines["throughput-chart"] = tl;
+</script>
+]]></item>
+<say lang="en-US" title="Throughput Comparison" text="[Here's a throughput comparison](#throughput-chart). [Watch the bars grow](#bars-grow): Bitcoin handles a handful per second, Ethereum a few dozen, Cardano a bit more. [And Solana wins by a landslide](#solana-wins), reaching tens of thousands of transactions per second."/>
+
+<followup prompt="What are the main trade-offs of Solana's high performance, such as hardware requirements and network outages?"/>
+<followup prompt="How do I create and deploy my first smart contract on Solana?"/>

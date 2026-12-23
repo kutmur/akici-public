@@ -1,0 +1,49 @@
+:root {
+  --ink-0: #09090a;
+  --surface-1: #111113;
+  --surface-2: #17171a;
+  --bone: #ece7de;
+  --muted: #8c887f;
+  --hairline: rgba(236, 231, 222, 0.08);
+  --hairline-strong: rgba(236, 231, 222, 0.16);
+  --ember: #ff6b3d;
+  --tide: #3fb8a9;
+  --glass-fill: rgba(255, 255, 255, 0.035);
+  --glass-top: rgba(255, 255, 255, 0.22);
+  --glass-bottom: rgba(255, 255, 255, 0.04);
+  --glass-spec: rgba(255, 255, 255, 0.28);
+  --glass-inner: rgba(0, 0, 0, 0.35);
+  --grain-opacity: 0.05;
+  --radius-composer: 28px;
+  --radius-card: 20px;
+  --radius-pill: 999px;
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-ui: "Schibsted Grotesk Variable", "Helvetica Neue", sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, monospace;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --ink-0: #f2eee6;
+  --surface-1: #faf8f3;
+  --surface-2: #ffffff;
+  --bone: #141414;
+  --muted: #6e6a62;
+  --hairline: rgba(20, 20, 20, 0.1);
+  --hairline-strong: rgba(20, 20, 20, 0.18);
+  --glass-fill: rgba(255, 255, 255, 0.55);
+  --glass-top: rgba(255, 255, 255, 0.95);
+  --glass-bottom: rgba(20, 20, 20, 0.06);
+  --glass-spec: rgba(255, 255, 255, 1);
+  --glass-inner: rgba(20, 20, 20, 0.06);
+  --grain-opacity: 0.045;
+  color-scheme: light;
+}
+
+:root {
+  --logo-mono-filter: invert(1);
+}
+
+:root[data-theme="light"] {
+  --logo-mono-filter: none;
+}

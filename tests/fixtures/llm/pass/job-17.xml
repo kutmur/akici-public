@@ -1,0 +1,43 @@
+<!-- model: unknown | date: 2026-12-08 | source: out/work/jobs explainer.xml (post-normalization) -->
+<item anchor="giris" title="Kara Deliklerin Olusumu" text="Dev yildizlarin yasamlarinin sonundaki buyuk cokusu."/>
+<say lang="tr-TR" title="Kara Deliklerin Olusumu" text="[Kara deliklerin olusumu](#giris), evrendeki en etkileyici doga olaylarindan biridir."/>
+
+<item layout="ol" anchor="olay-siralamasi" title="Yildiz Olumu Sureci" text="Bir yildizin kara delige donusme adimlari.">
+<item anchor="yakit-bitimi" title="Yakit Tukenisi" text="Yildizin merkezindeki hidrojenin bitmesi."/>
+<item anchor="supernova" title="Supernova Patlamasi" text="Dis katmanlarin uzaya sacilmasi."/>
+<item anchor="cokuse" title="Kutle Cokus" text="Merkezin sonsuz yogunluga cokmesi."/>
+</item>
+<say lang="tr-TR" title="Yildiz Olumu Sureci" text="[Yildizlarin olum sureci](#olay-siralamasi) uc temel adimdan olusur. Once [yildizin yakiti tukenir](#yakit-bitimi), ardindan [dev bir supernova patlamasi](#supernova) gerceklesir ve son olarak [merkez kendi icine coker](#cokuse)."/>
+
+<item type="scene" anchor="cokus-animasyonu" title="Cekimsel Cokus" text="Yildizin merkezindeki büzülme hareketi.">
+<item anchor="yildiz-gorseli" title="Dev Yildiz"/>
+<item anchor="kuculme-gorseli" title="Merkezi Cokus"/>
+<item anchor="kara-delik-gorseli" title="Kara Delik"/>
+<![CDATA[
+<div data-composition-id="cokus-animasyonu" data-width="960" data-height="540">
+  <div id="yildiz" style="position:absolute;left:430px;top:220px;width:100px;height:100px;border-radius:50%;background:var(--sa)"></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.addLabel("yildiz-gorseli");
+tl.to("#yildiz", { scale: 1, duration: 1 });
+tl.addLabel("kuculme-gorseli");
+tl.to("#yildiz", { scale: 0.2, duration: 2, ease: "power4.in" });
+tl.addLabel("kara-delik-gorseli");
+tl.to("#yildiz", { opacity: 0.4, borderRadius: "0%", duration: 1 });
+window.__timelines["cokus-animasyonu"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Cekimsel Cokus" text="[Animasyonumuz](#cokus-animasyonu), yildizin merkezindeki cokusunu gosterir. Burada once [dev bir yildiz](#yildiz-gorseli) goruruz, sonra [merkezin hizla kuculdugunu](#kuculme-gorseli) izleriz ve nihayetinde [kara delik olusur](#kara-delik-gorseli)."/>
+
+<item type="code" anchor="kutle-hesabi" title="Kutle Cekimi Denklemi" text="Kara deliklerin olay ufku hesaplamasi." language="javascript" filename="gravity.js"><![CDATA[
+function olayUfku(k) {
+  const G = 6.67e-11;
+  const c = 3e8;
+  return (2 * G * k) / (c * c);
+}
+]]></item>
+<say lang="tr-TR" title="Kutle Cekimi Denklemi" text="[Bu kod](#kutle-hesabi), [olay ufkunun yaricapini](#kutle-hesabi:L1 'function olayUfku') hesaplar ve [fiziksel sabitleri kullanarak](#kutle-hesabi:L2 'const G') kara deligin boyutunu belirler."/>
+
+<followup prompt="Kara deliklerin icinde zaman nasil akar?"/>
+<followup prompt="Evrende baska hangi tur kara delikler vardir?"/>

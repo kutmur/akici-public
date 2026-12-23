@@ -1,0 +1,74 @@
+<!-- model: unknown | date: 2026-12-02 | source: out/jobs explainer.xml (post-normalization) -->
+<item anchor="intro" title="C4.5 Algoritmasında Gini Katsayısı ile Dallanma" text="Karar ağacı oluştururken bölünmelerin nasıl seçildiğini adım adım inceleyelim."></item>
+<say lang="tr-TR" title="C4.5 Algoritmasında Gini Katsayısı ile Dallanma" text="[Hoş geldiniz](#intro). Bu sunumda C4.5 algoritmasında Gini katsayısının karar ağacının dallanma sürecini nasıl yönlendirdiğini adım adım inceleyeceğiz."/>
+
+<item layout="cards" anchor="temel-kavramlar" title="Temel Kavramlar" text="Dallanma kararının arkasındaki üç yapı taşı.">
+<item anchor="gini-nedir" title="Gini Katsayısı" text="Bir düğümdeki sınıf karışıklığını ölçer; 0 saf, yüksek değer karışık demektir."/>
+<item anchor="gini-kazanci" title="Gini Kazancı" text="Bölünme öncesi ve sonrası Gini değerleri arasındaki farktır; en büyük kazanç seçilir."/>
+<item anchor="c45-farki" title="C4.5 ve Gini" text="C4.5 normalde kazanç oranı kullanır; Gini ile dallanma daha hızlı ve doğrudan hesaplanır."/>
+</item>
+<say lang="tr-TR" title="Temel Kavramlar" text="[Temel kavramlarla başlayalım](#temel-kavramlar). [Gini katsayısı](#gini-nedir) bir düğümdeki sınıf karışıklığını ölçer; sıfır değeri saf, yüksek değer karışık anlamına gelir. [Gini kazancı](#gini-kazanci) ise bölünme öncesi ve sonrası Gini değerleri arasındaki farktır ve en büyük kazanç seçilir. [C4.5 ile Gini ilişkisi](#c45-farki) ise şudur: C4.5 normalde kazanç oranı kullanır, ancak Gini ile dallanma daha hızlı ve doğrudan hesaplanır."/>
+
+<item type="scene" anchor="gini-hesabi" title="Gini Nasıl Hesaplanır?" text="Bir düğümde iki sınıf varken Gini değerinin nasıl değiştiğini izleyelim.">
+<item anchor="karisik-dugum" title="Karışık düğüm"/>
+<item anchor="saf-dugum" title="Saf düğüm"/>
+<item anchor="gini-egrisi" title="Gini eğrisi"/>
+<![CDATA[
+<div data-composition-id="gini-hesabi" data-width="960" data-height="540" style="position:relative">
+  <div style="position:absolute;left:60px;top:40px;font-size:26px;color:var(--sa)">Gini = 1 - (p1² + p2²)</div>
+  <div id="donut" style="position:absolute;left:120px;top:220px;width:180px;height:180px;border-radius:50%;background:conic-gradient(var(--sa) 0% 50%, var(--sb) 50% 100%)"></div>
+  <div id="gval" style="position:absolute;left:150px;top:290px;font-size:40px;color:var(--on-sa);font-weight:700">0.50</div>
+  <svg viewBox="0 0 960 540" width="960" height="540" style="position:absolute;left:0;top:0">
+    <path id="curve" d="M420 440 C520 200 640 200 860 440" fill="none" stroke="var(--sa)" stroke-width="6" stroke-linecap="round"/>
+    <circle id="dot" cx="420" cy="440" r="10" fill="var(--sb)"/>
+  </svg>
+</div>
+<style>
+#donut { box-shadow: 0 0 40px var(--rule); }
+</style>
+<script>
+const tl = gsap.timeline({ paused: true });
+const len = $("#curve").getTotalLength();
+gsap.set("#curve", { strokeDasharray: len, strokeDashoffset: len });
+tl.addLabel("karisik-dugum");
+tl.from("#donut", { scale: 0, rotation: -90, duration: 0.8, ease: "back.out(1.7)" });
+tl.from("#gval", { opacity: 0, duration: 0.4 });
+tl.addLabel("saf-dugum");
+tl.to("#donut", { background: "conic-gradient(var(--sa) 0% 100%, var(--sb) 100% 100%)", duration: 0.8 });
+tl.to("#gval", { opacity: 0, duration: 0.3 });
+tl.to("#gval", { opacity: 1, textContent: "0.00", duration: 0.01 });
+tl.addLabel("gini-egrisi");
+tl.to("#curve", { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" });
+tl.to("#dot", { keyframes: { x: [0, 220], y: [0, -200] }, duration: 1.2, ease: "power2.inOut" }, "<");
+window.__timelines["gini-hesabi"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Gini Nasıl Hesaplanır?" text="[Gini hesabını görselleştirelim](#gini-hesabi). Önce [karışık bir düğüm](#karisik-dugum) düşünelim: sınıflar yarı yarıya olduğunda Gini değeri sıfır virgül beş olur. Ardından [saf bir düğüm](#saf-dugum) oluştuğunda tüm örnekler aynı sınıfa ait olur ve Gini sıfıra düşer. Son olarak [Gini eğrisi](#gini-egrisi) bu değişimi gösterir; sınıf olasılıkları dengelendikçe karışıklık artar."/>
+
+<item layout="ol" anchor="dallanma-adimlari" title="Gini ile Dallanma Adımları" text="C4.5 ağacını Gini kazancıyla büyütme sırası.">
+<item anchor="adim-gini-hesapla" title="Düğüm için Gini hesapla" text=""/>
+<item anchor="adim-nitelik-dene" title="Her nitelik için bölünmeyi dene" text=""/>
+<item anchor="adim-kazanc-sec" title="En yüksek Gini kazancını seç" text=""/>
+<item anchor="adim-dallari-buyut" title="Alt düğümlerde işlemi yinele" text=""/>
+</item>
+<say lang="tr-TR" title="Dallanma Adımları" text="[Dallanma sürecinin adımlarına bakalım](#dallanma-adimlari). İlk olarak [mevcut düğüm için Gini değerini hesaplarız](#adim-gini-hesapla). Sonra [her nitelik için olası bölünmeyi deneriz](#adim-nitelik-dene). Ardından [en yüksek Gini kazancını sağlayan niteliği seçeriz](#adim-kazanc-sec). Son olarak [alt düğümlerde aynı işlemi yineleyerek ağacı büyütürüz](#adim-dallari-buyut)."/>
+
+<item type="code" anchor="gini-kod" title="Gini Kazancı Kodu" text="Python ile bir bölünmenin Gini kazancını hesaplayan kısa bir fonksiyon." language="python" filename="gini.py"><![CDATA[
+def gini(gruplar, siniflar):
+    toplam = sum(len(g) for g in gruplar)
+    skor = 0.0
+    for grup in gruplar:
+        boyut = len(grup)
+        if boyut == 0:
+            continue
+        p = [grup.count(c) / boyut for c in siniflar]
+        skor += (boyut / toplam) * (1 - sum(x * x for x in p))
+    return skor
+
+def gini_kazanci(ust, gruplar, siniflar):
+    return gini([ust], siniflar) - gini(gruplar, siniflar)
+]]></item>
+<say lang="tr-TR" title="Gini Kazancı Kodu" text="[Kodu inceleyelim](#gini-kod). [Gini fonksiyonu](#gini-kod:L1 'def gini') her grubun sınıf olasılıklarını hesaplar ve ağırlıklı karışıklığı toplar. [Gini kazancı fonksiyonu](#gini-kod:L12 'def gini_kazanci') ise üst düğümün Gini değerinden bölünme sonrası Gini değerini çıkararak kazancı verir."/>
+
+<followup prompt="Gini kazancı ile bilgi kazancı arasındaki fark nedir?"/>
+<followup prompt="C4.5 ağacında budama adımı Gini ile nasıl birlikte çalışır?"/>

@@ -1,0 +1,236 @@
+<item anchor="intro" title="How the Explainer Player Works" text="One markup file becomes timed slides, moving scenes and a seekable video timeline."></item>
+<say lang="en-US" title="How the Explainer Player Works" text="[The explainer player](#intro) turns markup into a timed lesson."/>
+
+<item type="scene" anchor="pipe" title="From prompt to playable explainer" text="Each stage hands the next one something it can use.">
+<item anchor="p-author" title="Author writes markup"/>
+<item anchor="p-parse" title="Parser makes slides"/>
+<item anchor="p-voice" title="Voice and word times"/>
+<item anchor="p-play" title="Player plays"/>
+<![CDATA[
+<div data-composition-id="pipe" data-width="960" data-height="540">
+  <svg class="wires" width="960" height="540"><path id="w1"/><path id="w2"/><path id="w3"/><path id="w4"/></svg>
+  <div class="part p5" id="prompt" style="left:115px;--c:var(--sd)"><div class="glow"></div><b>Prompt</b><small>learner</small></div>
+  <div class="part p5" id="author" style="left:297px;--c:var(--sb)"><div class="glow"></div><b>Author</b><small>LLM</small></div>
+  <div class="part p5" id="parser" style="left:480px;--c:var(--sa)"><div class="glow"></div><b>Parser</b><small>chunks → slides</small></div>
+  <div class="part p5" id="voice" style="left:663px;--c:var(--sc)"><div class="glow"></div><b>Voice</b><small>TTS</small></div>
+  <div class="part p5" id="player" style="left:845px;--c:var(--cue)"><div class="glow"></div><b>Player</b><small>browser</small></div>
+  <div class="token" id="t1" style="--c:var(--sd)">explain DNS</div>
+  <div class="token" id="t2" style="--c:var(--sb)">&lt;item&gt;</div>
+  <div class="chips"><div class="chip">intro</div><div class="chip">cards</div><div class="chip">scene</div></div>
+  <div class="wave">
+    <div class="bar" style="height:22px"></div><div class="bar" style="height:40px"></div><div class="bar" style="height:58px"></div>
+    <div class="bar" style="height:34px"></div><div class="bar" style="height:66px"></div><div class="bar" style="height:48px"></div>
+    <div class="bar" style="height:28px"></div><div class="bar" style="height:54px"></div><div class="bar" style="height:62px"></div>
+    <div class="bar" style="height:36px"></div><div class="bar" style="height:46px"></div><div class="bar" style="height:24px"></div>
+  </div>
+  <div class="wlabel">word times</div>
+  <div class="playbtn"><i></i></div>
+  <div class="pbar"><div class="pfill"></div></div>
+</div>
+<style>
+  .p5 { top: 190px; width: 150px; height: 96px; margin-left: -75px; }
+  .chips { position: absolute; left: 300px; top: 330px; width: 260px; display: flex; gap: 10px; }
+  .chip { flex: 1; height: 50px; border: 2px solid var(--sa); border-radius: 10px; display: grid; place-items: center;
+    font: 500 18px var(--mono); background: color-mix(in srgb, var(--sa) 10%, var(--panel)); }
+  .wave { position: absolute; left: 591px; top: 330px; width: 144px; height: 70px; display: flex; align-items: center; gap: 4px; }
+  .bar { width: 8px; border-radius: 4px; background: var(--sc); }
+  .wlabel { position: absolute; left: 583px; top: 412px; width: 160px; text-align: center; font: 400 18px var(--mono); color: var(--muted); }
+  .playbtn { position: absolute; left: 817px; top: 326px; width: 56px; height: 56px; box-sizing: border-box; border: 3px solid var(--cue); border-radius: 50%; display: grid; place-items: center; }
+  .playbtn i { display: block; width: 0; height: 0; margin-left: 5px; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent var(--cue); }
+  .pbar { position: absolute; left: 770px; top: 412px; width: 150px; height: 10px; border-radius: 5px; background: var(--rule); overflow: hidden; }
+  .pfill { width: 100%; height: 100%; background: var(--cue); transform-origin: 0 50%; }
+</style>
+<script>
+  link("#w1", "#prompt", "#author"); link("#w2", "#author", "#parser");
+  link("#w3", "#parser", "#voice"); link("#w4", "#voice", "#player");
+  hidePaths();
+  gsap.set($$(".token"), { xPercent: -50, yPercent: -50 });
+  gsap.set($("#t1"), { x: 115, y: 150 });
+  gsap.set($("#t2"), { x: 297, y: 150 });
+  const tl = gsap.timeline({ paused: true });
+  tl.from($$(".part"), { opacity: 0, y: 14, duration: 0.6, stagger: 0.08, ease: "power2.out" });
+  tl.addLabel("p-author");
+  tl.to($("#t1"), { opacity: 1, duration: 0.2 });
+  tl.to($("#w1"), { strokeDashoffset: 0, duration: 0.5 }, "<");
+  tl.to($("#t1"), { x: 297, duration: 0.9, ease: "power2.inOut" });
+  tl.to($("#author .glow"), { opacity: 1, duration: 0.3 });
+  tl.addLabel("p-parse");
+  tl.to($("#t1"), { opacity: 0, duration: 0.2 });
+  tl.to($("#t2"), { opacity: 1, duration: 0.2 }, "<");
+  tl.to($("#w2"), { strokeDashoffset: 0, duration: 0.5 }, "<");
+  tl.to($("#t2"), { x: 480, duration: 0.9, ease: "power2.inOut" });
+  tl.to($("#author .glow"), { opacity: 0, duration: 0.3 }, "<");
+  tl.to($("#parser .glow"), { opacity: 1, duration: 0.3 });
+  tl.to($("#t2"), { opacity: 0, duration: 0.2 });
+  tl.from($$(".chip"), { opacity: 0, y: -12, duration: 0.4, stagger: 0.12, ease: "back.out(1.6)" }, "<");
+  tl.addLabel("p-voice");
+  tl.to($("#w3"), { strokeDashoffset: 0, duration: 0.5 });
+  tl.to($("#parser .glow"), { opacity: 0, duration: 0.3 }, "<");
+  tl.to($("#voice .glow"), { opacity: 1, duration: 0.3 }, "<");
+  tl.from($$(".bar"), { opacity: 0, scaleY: 0.1, duration: 0.5, stagger: 0.05, ease: "power2.out" });
+  tl.from($(".wlabel"), { opacity: 0, duration: 0.3 }, "-=0.2");
+  tl.addLabel("p-play");
+  tl.to($("#w4"), { strokeDashoffset: 0, duration: 0.5 });
+  tl.to($("#voice .glow"), { opacity: 0, duration: 0.3 }, "<");
+  tl.to($("#player .glow"), { opacity: 1, duration: 0.3 }, "<");
+  tl.from($(".playbtn"), { opacity: 0, scale: 0.6, duration: 0.4, ease: "back.out(1.6)" });
+  tl.from($(".pbar"), { opacity: 0, duration: 0.2 }, "<");
+  tl.fromTo($(".pfill"), { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: "none" });
+  window.__timelines["pipe"] = tl;
+</script>
+]]></item>
+<say lang="en-US" title="From prompt to playable explainer" text="[An explainer starts](#pipe) as a plain request. [The author model turns the prompt into markup](#p-author), slide by slide. [The parser splits each chunk into slides](#p-parse) the moment it arrives. [The voice step reads every line aloud](#p-voice) and returns a time for each word, and [the player runs the slides against that audio](#p-play)."/>
+
+<item layout="cards" anchor="slide-kinds" title="What a slide can hold" text="Every slide shows exactly one visual.">
+<item anchor="k-cards" title="Cards and lists" text="Parallel ideas, revealed as the narration names them."/>
+<item anchor="k-code" title="Code" text="Source with a pointer that lands on exact text."/>
+<item anchor="k-scene" title="Scenes" text="HTML and CSS moved by one GSAP timeline."/>
+</item>
+<say lang="en-US" title="What a slide can hold" text="[A slide holds one visual](#slide-kinds). [Cards and lists](#k-cards) appear entry by entry as they are named, [code](#k-code) gets a pointer that lands on exact text, and [scenes](#k-scene) move one step for every link in the narration."/>
+
+<item type="scene" anchor="cue" title="How a narration link becomes a cue" text="Word timestamps decide when each scene step plays.">
+<item anchor="c-words" title="Word times"/>
+<item anchor="c-head" title="Playhead moves"/>
+<item anchor="c-cue" title="Cue fires"/>
+<item anchor="c-step" title="Step plays, then holds"/>
+<![CDATA[
+<div data-composition-id="cue" data-width="960" data-height="540">
+  <svg class="wires" width="960" height="540"><path id="drop"/></svg>
+  <div class="linkhl"></div>
+  <div class="words">
+    <div class="wcol"><div class="wd" id="wd0">The</div><div class="ts">0.00</div></div>
+    <div class="wcol"><div class="wd" id="wd1">balancer</div><div class="ts">0.18</div></div>
+    <div class="wcol"><div class="wd" id="wd2">picks</div><div class="ts">0.62</div></div>
+    <div class="wcol"><div class="wd" id="wd3">the</div><div class="ts">0.95</div></div>
+    <div class="wcol"><div class="wd" id="wd4">least</div><div class="ts">1.07</div></div>
+    <div class="wcol"><div class="wd" id="wd5">busy</div><div class="ts">1.38</div></div>
+    <div class="wcol"><div class="wd" id="wd6">server</div><div class="ts">1.71</div></div>
+  </div>
+  <div class="axis"></div>
+  <div class="axis-label">audio time →</div>
+  <div class="tick" id="tk0"></div><div class="tick" id="tk1"></div><div class="tick" id="tk2"></div><div class="tick" id="tk3"></div>
+  <div class="tick" id="tk4"></div><div class="tick" id="tk5"></div><div class="tick" id="tk6"></div>
+  <div class="head"></div>
+  <div class="diamond"></div>
+  <div class="part srv" id="sA" style="left:300px"><div class="glow"></div><b>Server A</b><small>3 queued</small></div>
+  <div class="part srv" id="sB" style="left:480px"><div class="glow"></div><b>Server B</b><small>0 queued</small></div>
+  <div class="part srv" id="sC" style="left:660px"><div class="glow"></div><b>Server C</b><small>5 queued</small></div>
+</div>
+<style>
+  .linkhl { position: absolute; left: 0; top: 0; border-radius: 10px; background: color-mix(in srgb, var(--cue) 22%, transparent); }
+  .words { position: absolute; left: 60px; top: 64px; width: 840px; display: flex; justify-content: center; gap: 12px; }
+  .wcol { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .wd { font: 600 30px/1.1 var(--body); padding: 6px 8px; }
+  .ts { font: 400 18px var(--mono); color: var(--muted); }
+  .axis { position: absolute; left: 60px; top: 250px; width: 840px; height: 4px; border-radius: 2px; background: var(--line); }
+  .axis-label { position: absolute; left: 720px; top: 268px; width: 180px; text-align: right; font: 400 18px var(--mono); color: var(--muted); }
+  .tick { position: absolute; left: 0; top: 240px; width: 3px; height: 24px; margin-left: -1px; border-radius: 2px; background: var(--line); }
+  .head { position: absolute; left: 0; top: 214px; width: 4px; height: 76px; margin-left: -2px; border-radius: 2px; background: var(--accent); opacity: 0; }
+  .diamond { position: absolute; left: 0; top: 0; width: 26px; height: 26px; background: var(--cue); border-radius: 4px; }
+  .srv { top: 380px; width: 170px; height: 100px; margin-left: -85px; --c: var(--sc); }
+</style>
+<script>
+  const axis = box(".axis");
+  for (let i = 0; i < 7; i++) gsap.set($("#tk" + i), { x: box("#wd" + i).left });
+  const first = box("#wd2"), last = box("#wd6");
+  gsap.set($(".linkhl"), { x: first.left - 6, y: first.top - 6, width: last.right - first.left + 12, height: first.h + 12 });
+  gsap.set($(".head"), { x: axis.left });
+  gsap.set($(".diamond"), { x: first.left, y: axis.y, xPercent: -50, yPercent: -50, rotation: 45 });
+  link("#drop", { x: first.left, y: axis.y + 18 }, { x: first.left, y: 372 });
+  hidePaths();
+  const tl = gsap.timeline({ paused: true });
+  tl.from($$(".wd"), { opacity: 0, y: 10, duration: 0.5, stagger: 0.05, ease: "power2.out" });
+  tl.from($(".axis"), { scaleX: 0, transformOrigin: "0 50%", duration: 0.6 }, "<0.2");
+  tl.from($(".axis-label"), { opacity: 0, duration: 0.3 }, "<0.3");
+  tl.addLabel("c-words");
+  tl.from($$(".ts"), { opacity: 0, y: -6, duration: 0.3, stagger: 0.08 });
+  tl.from($$(".tick"), { opacity: 0, scaleY: 0, duration: 0.3, stagger: 0.08 }, "<");
+  tl.addLabel("c-head");
+  tl.to($(".head"), { opacity: 1, duration: 0.2 });
+  tl.to($(".head"), { x: first.left, duration: 1.4, ease: "none" });
+  tl.addLabel("c-cue");
+  tl.from($(".diamond"), { opacity: 0, scale: 0.3, duration: 0.4, ease: "back.out(2)" });
+  tl.from($(".linkhl"), { opacity: 0, duration: 0.3 }, "<");
+  tl.to($("#drop"), { strokeDashoffset: 0, duration: 0.5 });
+  tl.addLabel("c-step");
+  tl.from($$(".srv"), { opacity: 0, y: 12, duration: 0.4, stagger: 0.08, ease: "power2.out" });
+  tl.to([$("#sA"), $("#sC")], { opacity: 0.35, duration: 0.4 });
+  tl.to($("#sB"), { scale: 1.08, duration: 0.4, ease: "back.out(1.6)" }, "<");
+  tl.to($("#sB .glow"), { opacity: 1, duration: 0.3 }, "<");
+  window.__timelines["cue"] = tl;
+</script>
+]]></item>
+<say lang="en-US" title="How a narration link becomes a cue" text="[A narration link](#cue) is a cue. [The voice returns a start time for every word](#c-words), so [the playhead moves through the sentence](#c-head) as the audio plays. [When it reaches the linked words, the cue fires](#c-cue), and [the scene plays that one step, then holds](#c-step) until the next link."/>
+
+<item type="code" anchor="scene-time-code" title="Turning a cue into scene time" text="A scene's position is a pure function of narration time." language="typescript" filename="scene-time.ts"><![CDATA[
+export function sceneTimeAt(cues: Cue[], seg: Segments, t: number) {
+  const cue = lastCueBefore(cues, t);
+  if (!cue) return 0;
+  const [from, to] = seg(cue.anchor);
+  const next = cueAfter(cues, cue);
+  const room = next ? next.t - cue.t : Infinity;
+  const rate = Math.max(1, (to - from) / room);
+  return Math.min(to, from + (t - cue.t) * rate);
+}
+]]></item>
+<say lang="en-US" title="Turning a cue into scene time" text="[Scene time](#scene-time-code) comes from one function. It [finds the last cue](#scene-time-code:L2 'lastCueBefore') the narration has passed, [looks up that step's segment](#scene-time-code:L4 'seg(cue.anchor)'), and [speeds the step up](#scene-time-code:L7 'Math.max(1') when the next cue arrives early. The result is [clamped to the step's end](#scene-time-code:L8 'Math.min(to'), so the scene holds until the next link."/>
+
+<item type="scene" anchor="exp" title="Exporting the same player to video" text="Seek, capture and encode, with no second renderer.">
+<item anchor="e-seek" title="Seek one frame"/>
+<item anchor="e-capture" title="Capture stills"/>
+<item anchor="e-encode" title="Encode with audio"/>
+<item anchor="e-files" title="MP4 and captions"/>
+<![CDATA[
+<div data-composition-id="exp" data-width="960" data-height="540">
+  <svg class="wires" width="960" height="540"><path id="x1"/><path id="x2"/><path id="x3"/><path id="x4"/></svg>
+  <div class="part" id="ply"><div class="glow"></div><b>Player</b><small>headless browser</small><div class="tc">t = 0.000 s</div></div>
+  <div class="strip">
+    <div class="cell"><i style="left:6px"></i></div><div class="cell"><i style="left:12px"></i></div><div class="cell"><i style="left:18px"></i></div>
+    <div class="cell"><i style="left:24px"></i></div><div class="cell"><i style="left:30px"></i></div>
+  </div>
+  <div class="rate">60 frames per second</div>
+  <div class="part" id="enc"><div class="glow"></div><b>Encoder</b><small>ffmpeg</small></div>
+  <div class="part out" id="mp4"><b>MP4</b><small>H.264</small></div>
+  <div class="part out" id="vtt"><b>VTT</b><small>captions</small></div>
+</div>
+<style>
+  #ply { left: 50px; top: 160px; width: 190px; height: 160px; --c: var(--sa); }
+  .tc { font: 500 22px var(--mono); margin-top: 10px; }
+  .strip { position: absolute; left: 280px; top: 195px; width: 320px; height: 90px; box-sizing: border-box; padding: 10px;
+    border: 2px dashed var(--line); border-radius: 10px; display: flex; gap: 10px; }
+  .cell { position: relative; flex: 1; border: 2px solid var(--sa); border-radius: 6px; background: color-mix(in srgb, var(--sa) 12%, var(--panel)); }
+  .cell i { position: absolute; top: 24px; width: 14px; height: 14px; border-radius: 50%; background: var(--sd); }
+  .rate { position: absolute; left: 280px; top: 302px; width: 320px; text-align: center; font: 400 18px var(--mono); color: var(--muted); }
+  #enc { left: 640px; top: 180px; width: 150px; height: 120px; --c: var(--sb); }
+  .out { left: 830px; width: 90px; height: 74px; }
+  #mp4 { top: 140px; --c: var(--sc); }
+  #vtt { top: 306px; --c: var(--cue); }
+</style>
+<script>
+  link("#x1", "#ply", { x: 280, y: 240 }); link("#x2", { x: 600, y: 240 }, "#enc");
+  link("#x3", "#enc", "#mp4"); link("#x4", "#enc", "#vtt");
+  hidePaths();
+  const tl = gsap.timeline({ paused: true });
+  tl.from([$("#ply"), $(".strip"), $("#enc")], { opacity: 0, y: 12, duration: 0.6, stagger: 0.12, ease: "power2.out" });
+  tl.addLabel("e-seek");
+  tl.to($("#ply .glow"), { opacity: 1, duration: 0.3 });
+  ["0.017", "0.033", "0.050", "0.067"].forEach(v => tl.set($(".tc"), { textContent: "t = " + v + " s" }, "+=0.3"));
+  tl.addLabel("e-capture");
+  tl.to($("#x1"), { strokeDashoffset: 0, duration: 0.4 });
+  tl.to($("#ply .glow"), { opacity: 0, duration: 0.3 }, "<");
+  tl.from($$(".cell"), { opacity: 0, scale: 0.7, duration: 0.3, stagger: 0.12, ease: "back.out(1.6)" });
+  tl.from($(".rate"), { opacity: 0, duration: 0.3 }, "-=0.2");
+  tl.addLabel("e-encode");
+  tl.to($("#x2"), { strokeDashoffset: 0, duration: 0.5 });
+  tl.to($("#enc .glow"), { opacity: 1, duration: 0.3 });
+  tl.to($$(".cell"), { opacity: 0.45, duration: 0.4 }, "<");
+  tl.addLabel("e-files");
+  tl.to([$("#x3"), $("#x4")], { strokeDashoffset: 0, duration: 0.5 });
+  tl.from([$("#mp4"), $("#vtt")], { opacity: 0, scale: 0.8, duration: 0.4, stagger: 0.12, ease: "back.out(1.6)" });
+  window.__timelines["exp"] = tl;
+</script>
+]]></item>
+<say lang="en-US" title="Exporting the same player to video" text="[Export reuses the player](#exp). [A headless browser seeks the timeline one frame at a time](#e-seek), sixty frames for every second. [Each seek is captured as a still image](#e-capture), [an encoder joins the stills and the audio](#e-encode), and [the result is an MP4 with a caption file built from the same word times](#e-files)."/>
+
+<followup prompt="How do word timestamps come out of a TTS engine?"/>
+<followup prompt="How does a headless browser record frames to video?"/>

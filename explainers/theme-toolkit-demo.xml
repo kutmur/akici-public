@@ -1,0 +1,47 @@
+<item anchor="intro" theme="paper" title="Themes and the scene toolkit" text="A light theme, a hand-drawn shape, an icon and a chart, all from theme tokens."></item>
+<say lang="en-US" title="Themes and the scene toolkit" text="[This explainer uses the paper theme](#intro), so every colour comes from a token."/>
+
+<item type="scene" anchor="kit" title="Shapes, icons and charts" text="Everything below is built by the akici toolkit.">
+<item anchor="k-shape" title="A hand-drawn shape"/>
+<item anchor="k-icon" title="An icon"/>
+<item anchor="k-chart" title="A chart"/>
+<![CDATA[
+<div data-composition-id="kit" data-width="960" data-height="540">
+  <svg id="art" width="960" height="540" style="position:absolute;left:0;top:0;overflow:visible"></svg>
+</div>
+<script>
+  const svg = document.getElementById("art");
+  const sketch = akici.rough.rect(40, 60, 240, 150, { stroke: "sa", fill: "sa", fillStyle: "hachure" });
+  const arrowShape = akici.rough.arrow(160, 230, 160, 330, { stroke: "ink" });
+  const atom = akici.icon("atom", { size: 96, color: "sb" });
+  atom.setAttribute("x", 112);
+  atom.setAttribute("y", 340);
+  const chart = akici.chart.bar(
+    [
+      { label: "Mon", value: 4 },
+      { label: "Tue", value: 9 },
+      { label: "Wed", value: 6 },
+      { label: "Thu", value: 12 },
+    ],
+    { x: 340, y: 40, width: 580, height: 420 },
+  );
+  svg.append(sketch, arrowShape, atom, chart.g);
+  const sketchStrokes = akici.draw(sketch);
+  const arrowStrokes = akici.draw(arrowShape);
+  const tl = gsap.timeline({ paused: true });
+  tl.addLabel("k-shape");
+  tl.to(sketchStrokes, { strokeDashoffset: 0, duration: 0.9 });
+  tl.to(sketchStrokes.fills, { opacity: 1, duration: 0.3 });
+  tl.to(arrowStrokes, { strokeDashoffset: 0, duration: 0.5 });
+  tl.addLabel("k-icon");
+  tl.from(atom, { opacity: 0, scale: 0.4, transformOrigin: "50% 50%", duration: 0.5 });
+  tl.addLabel("k-chart");
+  tl.from(chart.bars, { scaleY: 0, duration: 0.6, stagger: 0.12 });
+  tl.from(chart.values, { opacity: 0, duration: 0.3 });
+  window.__timelines["kit"] = tl;
+</script>
+]]></item>
+<say lang="en-US" title="Shapes, icons and charts" text="[The toolkit draws a hand-drawn shape](#k-shape) that sketches itself in. [An icon from the built-in set](#k-icon) pops in next to it. [Then a bar chart grows from the baseline](#k-chart), coloured by the theme."/>
+
+<followup prompt="How do themes keep text readable?"/>
+<followup prompt="How does a bar chart get its scale?"/>

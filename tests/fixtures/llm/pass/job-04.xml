@@ -1,0 +1,73 @@
+<!-- model: unknown | date: 2026-11-28 | source: out/jobs explainer.xml (post-normalization) -->
+<item anchor="intro" title="Blockchain ve Solana" text="Blok zinciri teknolojisinin temelleri ve Solana ağının nasıl çalıştığına dair kısa bir açıklama."></item>
+<say lang="tr-TR" title="Blockchain ve Solana" text="[Blockchain ve Solana](#intro). Bu sunumda önce blok zincirinin ne olduğunu, sonra Solana'nın bu dünyada nerede durduğunu adım adım göreceğiz. Hiç bilginiz olmasa bile sonunda net bir resim oluşacak."/>
+
+<item layout="cards" anchor="blockchain-temelleri" title="Blockchain Nedir?" text="Blok zinciri, kayıtların değiştirilemez biçimde saklandığı dağıtık bir defterdir.">
+<item anchor="kart-defter" title="Dağıtık Defter" text="Her işlem binlerce bilgisayarda aynı anda tutulur; tek bir merkez yoktur."/>
+<item anchor="kart-blok" title="Bloklar ve Zincir" text="İşlemler bloklara yazılır, her blok bir öncekine kriptografik olarak bağlanır."/>
+<item anchor="kart-degismezlik" title="Değiştirilemezlik" text="Bir blok değişirse tüm zincir bozulur; bu yüzden geçmiş kayıtlar güvenilirdir."/>
+</item>
+<say lang="tr-TR" title="Blockchain Nedir?" text="[Blockchain'in temelleri](#blockchain-temelleri). Önce [dağıtık defter](#kart-defter) kavramı: kayıt tek bir sunucuda değil, ağdaki herkesin elinde. Sonra [bloklar ve zincir](#kart-blok): işlemler bloklara yazılır ve her blok bir öncekine bağlanır. Son olarak [değiştirilemezlik](#kart-degismezlik): geçmişi kurcalamak neredeyse imkansızdır."/>
+
+<item layout="ol" anchor="nasil-calisir" title="Bir İşlem Nasıl Gerçekleşir?" text="Blok zincirinde bir işlemin geçtiği temel aşamalar.">
+<item anchor="adim-imza" title="İmzalama" text=""/>
+<item anchor="adim-yayin" title="Ağa Yayma" text=""/>
+<item anchor="adim-onay" title="Doğrulama ve Onay" text=""/>
+<item anchor="adim-blok" title="Bloğa Yazılma" text=""/>
+</item>
+<say lang="tr-TR" title="Bir İşlem Nasıl Gerçekleşir?" text="[Bir işlemin yolculuğu](#nasil-calisir). Her şey [imzalama](#adim-imza) ile başlar: cüzdanınız işlemi özel anahtarla imzalar. Sonra işlem [ağa yayılır](#adim-yayin). Ardından [doğrulama ve onay](#adim-onay) gelir. Son olarak işlem [bir bloğa yazılır](#adim-blok) ve kalıcı hale gelir."/>
+
+<item type="scene" anchor="solana-hiz" title="Solana Neden Farklı?" text="Solana, yüksek hız ve düşük maliyet için paralel işleme kullanır.">
+<item anchor="solana-karsilastir" title="Karşılaştırma"/>
+<item anchor="solana-paralel" title="Paralel İşleme"/>
+<item anchor="solana-sonuc" title="Sonuç"/>
+<![CDATA[
+<div data-composition-id="solana-hiz" data-width="960" data-height="540" style="position:relative;width:960px;height:540px;font-family:inherit;color:var(--sa)">
+  <div style="position:absolute;left:60px;top:40px;font-size:28px;opacity:.85">Saniyedeki işlem (yaklaşık)</div>
+  <div id="bar-a" style="position:absolute;left:120px;top:420px;width:120px;height:200px;background:var(--sa);opacity:.35;transform-origin:bottom;border-radius:8px 8px 0 0"></div>
+  <div id="bar-b" style="position:absolute;left:380px;top:420px;width:120px;height:200px;background:var(--sa);transform-origin:bottom;border-radius:8px 8px 0 0"></div>
+  <div style="position:absolute;left:110px;top:440px;width:140px;text-align:center;font-size:20px">Klasik</div>
+  <div style="position:absolute;left:370px;top:440px;width:140px;text-align:center;font-size:20px">Solana</div>
+  <div id="val-a" style="position:absolute;left:120px;top:150px;width:120px;text-align:center;font-size:34px">0</div>
+  <div id="val-b" style="position:absolute;left:380px;top:150px;width:120px;text-align:center;font-size:34px">0</div>
+  <div id="grid" style="position:absolute;left:560px;top:120px;width:340px;height:280px"></div>
+  <div id="sonuc" style="position:absolute;left:560px;top:420px;width:340px;font-size:26px;opacity:0">Hız + düşük ücret</div>
+</div>
+<style>
+#grid span{position:absolute;width:22px;height:22px;border-radius:5px;background:var(--sa);opacity:.5}
+</style>
+<script>
+const g = document.getElementById("grid");
+for (let i=0;i<8;i++) for (let j=0;j<6;j++){const s=document.createElement("span");s.style.left=(i*40)+"px";s.style.top=(j*40)+"px";g.appendChild(s);}
+const tl = gsap.timeline({ paused: true });
+const a={v:0}, b={v:0};
+tl.addLabel("solana-karsilastir");
+tl.to("#bar-a",{scaleY:0.15,duration:1,ease:"power2.out"},0);
+tl.to("#bar-b",{scaleY:1,duration:1.2,ease:"power2.out"},0);
+tl.to(a,{v:15,duration:1,onUpdate:()=>document.getElementById("val-a").textContent=Math.round(a.v)},0);
+tl.to(b,{v:65000,duration:1.2,onUpdate:()=>document.getElementById("val-b").textContent=Math.round(b.v).toLocaleString("tr-TR")},0);
+tl.addLabel("solana-paralel");
+tl.from("#grid span",{scale:0,opacity:0,stagger:{each:0.01,from:"random"},duration:0.3});
+tl.to("#grid span",{background:"var(--sa)",opacity:1,stagger:{each:0.01,from:"random"},duration:0.2},"-=0.2");
+tl.addLabel("solana-sonuc");
+tl.to("#sonuc",{opacity:1,y:-10,duration:0.6});
+window.__timelines["solana-hiz"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Solana Neden Farklı?" text="[Solana'nın farkı](#solana-hiz). Önce [karşılaştırma](#solana-karsilastir): klasik ağlar saniyede onlarca işlem yaparken Solana on binlerce işleme ulaşır. Bunu [paralel işleme](#solana-paralel) borçludur; işlemler sırayla değil, aynı anda işlenir. [Sonuç](#solana-sonuc) ise yüksek hız ve çok düşük işlem ücretidir."/>
+
+<item type="code" anchor="solana-kod" title="Solana'da Basit Bir Transfer" text="Solana ağında transfer işleminin kod içinde nasıl göründüğü." language="javascript" filename="transfer.js"><![CDATA[
+const web3 = require("@solana/web3.js");
+
+async function transfer(gonderen, alici, miktar) {
+  const baglanti = new web3.Connection("https://api.mainnet-beta.solana.com");
+  const islem = new web3.Transaction().add(
+    web3.SystemProgram.transfer({ fromPubkey: gonderen, toPubkey: alici, lamports: miktar })
+  );
+  return await web3.sendAndConfirmTransaction(baglanti, islem, [gonderen]);
+}
+]]></item>
+<say lang="tr-TR" title="Solana'da Basit Bir Transfer" text="[Solana transfer kodu](#solana-kod). İlk satırda [web3 kütüphanesi](#solana-kod:L1 'require') yükleniyor. Fonksiyon içinde [ağa bir bağlantı](#solana-kod:L4 'Connection') kuruluyor. Sonra [transfer işlemi](#solana-kod:L6 'SystemProgram.transfer') oluşturuluyor ve [gönderilip onaylanıyor](#solana-kod:L8 'sendAndConfirmTransaction')."/>
+
+<followup prompt="Solana cüzdanı nasıl oluşturulur ve güvenli şekilde saklanır?"/>
+<followup prompt="Blok zinciri ile akıllı sözleşmeler arasındaki fark nedir?"/>

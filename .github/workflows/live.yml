@@ -1,0 +1,138 @@
+name: Live
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 3 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EVREN_MODEL: deepseek-v4.1-flash
+      EVREN_TTS_MODEL: voxcpm2
+      EVREN_MODERATION_MODEL: qwen3-guard-4b
+      GEMINI_MODEL: gemini-3.6-flash
+      SKIP_DOTENV: "1"
+      NODE_ENV: test
+    steps:
+      - name: Check secrets
+        id: secrets
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          EVREN_API_KEY: ${{ secrets.EVREN_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ] || [ -z "$EVREN_API_KEY" ]; then
+            echo "::notice::Live tests skipped: add repository secrets GEMINI_API_KEY and EVREN_API_KEY."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Checkout
+        if: steps.secrets.outputs.present == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          format=sha1
+          if [ "$GITHUB_REPOSITORY" = "kutmur/akici" ]; then format=sha256; fi
+          git init --object-format="$format" .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" fetch --no-tags --depth=1 origin "${GITHUB_REF}"
+          git checkout --detach FETCH_HEAD
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        if: steps.secrets.outputs.present == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        if: steps.secrets.outputs.present == 'true'
+        run: npm ci
+      - name: Doctor (preflight)
+        if: steps.secrets.outputs.present == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          EVREN_API_KEY: ${{ secrets.EVREN_API_KEY }}
+        run: npm run doctor
+      - name: Live tests
+        if: steps.secrets.outputs.present == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          EVREN_API_KEY: ${{ secrets.EVREN_API_KEY }}
+        run: npm run test:live
+      - name: Upload live outputs
+        if: always() && steps.secrets.outputs.present == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: live-outputs
+          path: out/live/**
+          retention-days: 14
+          if-no-files-found: ignore
+
+  e2e-clerk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SKIP_DOTENV: "1"
+    steps:
+      - name: Check secrets
+        id: secrets
+        env:
+          CLERK_TEST_PUBLISHABLE_KEY: ${{ secrets.CLERK_TEST_PUBLISHABLE_KEY }}
+          CLERK_TEST_SECRET_KEY: ${{ secrets.CLERK_TEST_SECRET_KEY }}
+          E2E_CLERK_USER_EMAIL: ${{ secrets.E2E_CLERK_USER_EMAIL }}
+          E2E_CLERK_ADMIN_EMAIL: ${{ secrets.E2E_CLERK_ADMIN_EMAIL }}
+          E2E_CLERK_ADMIN_USER_ID: ${{ secrets.E2E_CLERK_ADMIN_USER_ID }}
+        run: |
+          if [ -z "$CLERK_TEST_PUBLISHABLE_KEY" ] || [ -z "$CLERK_TEST_SECRET_KEY" ] || [ -z "$E2E_CLERK_USER_EMAIL" ] || [ -z "$E2E_CLERK_ADMIN_EMAIL" ] || [ -z "$E2E_CLERK_ADMIN_USER_ID" ]; then
+            echo "::notice::Clerk e2e skipped: add repository secrets CLERK_TEST_PUBLISHABLE_KEY, CLERK_TEST_SECRET_KEY, E2E_CLERK_USER_EMAIL, E2E_CLERK_ADMIN_EMAIL and E2E_CLERK_ADMIN_USER_ID."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Checkout
+        if: steps.secrets.outputs.present == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          format=sha1
+          if [ "$GITHUB_REPOSITORY" = "kutmur/akici" ]; then format=sha256; fi
+          git init --object-format="$format" .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" fetch --no-tags --depth=1 origin "${GITHUB_REF}"
+          git checkout --detach FETCH_HEAD
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        if: steps.secrets.outputs.present == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        if: steps.secrets.outputs.present == 'true'
+        run: npm ci
+      - name: Install Chrome
+        if: steps.secrets.outputs.present == 'true'
+        run: command -v google-chrome >/dev/null 2>&1 || npx playwright install --with-deps chrome
+      - name: Clerk e2e
+        if: steps.secrets.outputs.present == 'true'
+        env:
+          CLERK_TEST_PUBLISHABLE_KEY: ${{ secrets.CLERK_TEST_PUBLISHABLE_KEY }}
+          CLERK_TEST_SECRET_KEY: ${{ secrets.CLERK_TEST_SECRET_KEY }}
+          E2E_CLERK_USER_EMAIL: ${{ secrets.E2E_CLERK_USER_EMAIL }}
+          E2E_CLERK_ADMIN_EMAIL: ${{ secrets.E2E_CLERK_ADMIN_EMAIL }}
+          E2E_CLERK_ADMIN_USER_ID: ${{ secrets.E2E_CLERK_ADMIN_USER_ID }}
+        run: npm run test:e2e:clerk
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: e2e-clerk-results
+          path: test-results/**
+          retention-days: 7
+          if-no-files-found: ignore

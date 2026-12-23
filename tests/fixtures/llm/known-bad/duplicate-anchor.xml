@@ -1,0 +1,11 @@
+<!-- model: hand-reconstructed | date: 2026-12-08 | source: known-bad, duplicate anchors on layout slides -->
+<item layout="cards" anchor="ayni" title="Bir" text="Birinci.">
+<item anchor="k1" title="A" text="a"/>
+</item>
+<say lang="tr-TR" title="Bir" text="[Birinci](#ayni) slayt. [A](#k1) kart."/>
+<item layout="cards" anchor="ayni" title="Iki" text="Ikinci.">
+<item anchor="k2" title="B" text="b"/>
+</item>
+<say lang="tr-TR" title="Iki" text="[Ikinci](#ayni) slayt. [B](#k2) kart."/>
+<followup prompt="Bir"/>
+<followup prompt="Iki"/>

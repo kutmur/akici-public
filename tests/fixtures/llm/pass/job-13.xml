@@ -1,0 +1,46 @@
+<!-- model: unknown | date: 2026-12-08 | source: out/work/jobs explainer.xml (post-normalization) -->
+<item anchor="giris" title="Karakter Tasarımı" text="1.95 boyunda, uzun saçlı ve karakteristik özelliklere sahip bir erkek karakterin görselleştirilmesi."></item>
+<say lang="tr-TR" title="Karakter Tasarımı" text="[Karakter Tasarımı](#giris) ile uzun boylu ve belirgin hatlara sahip bir erkek figürünün görsel detaylarını inceleyeceğiz."/>
+
+<item layout="cards" anchor="karakter-ozellikleri" title="Fiziksel Özellikler" text="Karakterin temel fiziksel tanımlamaları.">
+<item anchor="boy-ve-yapi" title="Boy ve Yapı" text="1.95 boyunda, ince ve atletik bir yapı."/>
+<item anchor="yuz-hatlari" title="Yüz Hatları" text="Sakalsız, parlak bir cilt ve belirgin jawline hattı."/>
+<item anchor="sac-stili" title="Saç Detayları" text="Uzun kahverengi saçlar."/>
+</item>
+<say lang="tr-TR" title="Fiziksel Özellikler" text="[Fiziksel Özellikler](#karakter-ozellikleri) kapsamında, [1.95 boyundaki ince yapısı](#boy-ve-yapi), [sakalsız ve parlak jawline hattı](#yuz-hatlari) ve [uzun kahverengi saçları](#sac-stili) ile karakterimizi tanımlıyoruz."/>
+
+<item type="scene" anchor="karakter-cizimi" title="Karakter Görselleştirme" text="Karakterin temel silüetinin ve hatlarının oluşumu.">
+<item anchor="siluet" title="Silüet Oluşumu"/>
+<item anchor="yuz-detaylari" title="Yüz ve Jawline"/>
+<item anchor="sac-ekleme" title="Saçların Eklenmesi"/>
+<![CDATA[
+<div data-composition-id="karakter-cizimi" data-width="960" data-height="540">
+  <svg viewBox="0 0 960 540" width="960" height="540">
+    <path id="body" d="M430 100 L530 100 L530 500 L430 500 Z" fill="none" stroke="var(--sa)" stroke-width="4"/>
+    <circle id="head" cx="480" cy="80" r="40" fill="none" stroke="var(--sa)" stroke-width="4"/>
+    <path id="jawline" d="M440 100 Q480 140 520 100" fill="none" stroke="var(--sa)" stroke-width="3"/>
+  </svg>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.addLabel("siluet");
+tl.from("#body", { opacity: 0, duration: 1 });
+tl.addLabel("yuz-detaylari");
+tl.from("#head", { scale: 0, duration: 0.5 });
+tl.from("#jawline", { opacity: 0, duration: 0.5 });
+tl.addLabel("sac-ekleme");
+tl.to("#head", { strokeWidth: 8, duration: 1 });
+window.__timelines["karakter-cizimi"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Karakter Görselleştirme" text="[Karakter Görselleştirme](#karakter-cizimi) sürecinde, önce [silüet oluşumu](#siluet), ardından [yüz ve jawline detayları](#yuz-detaylari) ve son olarak [uzun saçların eklenmesi](#sac-ekleme) ile karakter tamamlanıyor."/>
+
+<item layout="ul" anchor="tasarim-ipuclari" title="Tasarım İpuçları" text="Bu tip bir karakteri dijital ortamda oluştururken dikkat edilmesi gerekenler.">
+<item anchor="isiklandirma" title="Işıklandırma"/>
+<item anchor="oranlar" title="Oranlar"/>
+<item anchor="detaylandirma" title="Detaylandırma"/>
+</item>
+<say lang="tr-TR" title="Tasarım İpuçları" text="[Tasarım İpuçları](#tasarim-ipuclari) listemizde, [ışıklandırma teknikleri](#isiklandirma), [doğru vücut oranları](#oranlar) ve [yüzdeki detaylandırma](#detaylandirma) süreçleri yer alıyor."/>
+
+<followup prompt="Bu karakter için en uygun kıyafet tarzı ne olmalı?"/>
+<followup prompt="Karakterin saç rengini değiştirmek görseli nasıl etkiler?"/>

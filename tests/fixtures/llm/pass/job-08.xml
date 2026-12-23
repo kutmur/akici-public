@@ -1,0 +1,69 @@
+<!-- model: unknown | date: 2026-12-02 | source: out/jobs explainer.xml (post-normalization) -->
+<item anchor="intro" title="Ligden Çekilme ve Amatör Futbolcunun Durumu" text="Takımı 2024-2025 sezonunda ligden çekilen amatör bir futbolcu serbest kalır mı? 2025-2026 sezonunda başka takıma muvafakatsiz transfer olabilir mi?"></item>
+<say lang="tr-TR" title="Ligden Çekilme ve Amatör Futbolcunun Durumu" text="[Hoş geldiniz](#intro). Bu sunumda, amatör futbol oynayan bir çocuğun takımının 2024-2025 sezonunda ligden çekilmesi durumunda serbest kalıp kalmayacağını ve 2025-2026 sezonunda başka bir takıma muvafakatsiz transferinde bir engel olup olmadığını adım adım ele alacağız."/>
+
+<item layout="cards" anchor="temel-kavramlar" title="Önce Temel Kavramlar" text="Amateur futbolcu statüsü ve transfer kurallarının dayandığı temel kavramlar">
+<item anchor="amator-statu" title="Amatör Statü" text="Amatör futbolcu, kulübüyle profesyonel sözleşme imzalamaz; kulübe bağlılığı amatör lisans ve tescil üzerinden yürür."/>
+<item anchor="serbest-kalma" title="Serbest Kalma" text="Futbolcunun bağlı olduğu kulübün ligden çekilmesi veya kapanması, tescili sona erdirip futbolcuyu serbest bırakabilir."/>
+<item anchor="muvafakat" title="Muvafakat" text="Muvafakat, eski kulübün transfer için yazılı onayıdır. Bazı durumlarda bu onay aranmadan transfer yapılabilir."/>
+<item anchor="tescil-donemi" title="Tescil Dönemi" text="Transferler, federasyonun belirlediği tescil ve transfer dönemleri içinde yapılır; dönem dışında yapılan işlemler geçersizdir."/>
+</item>
+<say lang="tr-TR" title="Önce Temel Kavramlar" text="[Önce temel kavramlara bakalım](#temel-kavramlar). [Amatör statü](#amator-statu), futbolcunun profesyonel sözleşme yerine amatör lisans ve tescil ile kulübe bağlı olduğunu anlatır. [Serbest kalma](#serbest-kalma), kulübün ligden çekilmesi veya kapanması hâlinde tescili sona erdirerek futbolcuyu serbest bırakabilir. [Muvafakat](#muvafakat), eski kulübün transfer için yazılı onayıdır. [Tescil dönemi](#tescil-donemi) ise transferlerin yalnızca belirli dönemlerde yapılabileceğini hatırlatır."/>
+
+<item type="scene" anchor="ligden-cekilme-sureci" title="Ligden Çekilme Süreci" text="Kulübün ligden çekilmesinden futbolcunun serbest kalmasına giden yol">
+<item anchor="cekilme-ani" title="Kulüp ligden çekilir"/>
+<item anchor="tescil-sona-erme" title="Futbolcunun tescili sona erer"/>
+<item anchor="serbest-kalir" title="Futbolcu serbest kalır"/>
+<![CDATA[
+<div data-composition-id="ligden-cekilme-sureci" data-width="960" data-height="540">
+  <svg viewBox="0 0 960 540" width="960" height="540">
+    <line id="yol" x1="120" y1="300" x2="840" y2="300" stroke="var(--sa)" stroke-width="4" stroke-dasharray="8 10"/>
+    <circle id="n1" cx="120" cy="300" r="34" fill="var(--sa)"/>
+    <circle id="n2" cx="480" cy="300" r="34" fill="var(--sa)"/>
+    <circle id="n3" cx="840" cy="300" r="34" fill="var(--sa)"/>
+    <text id="t1" x="120" y="390" text-anchor="middle" font-size="22" fill="var(--sa)">Çekilme</text>
+    <text id="t2" x="480" y="390" text-anchor="middle" font-size="22" fill="var(--sa)">Tescil biter</text>
+    <text id="t3" x="840" y="390" text-anchor="middle" font-size="22" fill="var(--sa)">Serbest</text>
+  </svg>
+  <div id="rozet" style="position:absolute;left:50%;top:70px;transform:translateX(-50%);padding:14px 28px;border-radius:14px;background:var(--sa);color:var(--on-sa);font-size:26px;opacity:0">SERBEST FUTBOLCU</div>
+</div>
+<style>
+#n1,#n2,#n3{opacity:0}
+#t1,#t2,#t3{opacity:0;font-family:inherit}
+</style>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.addLabel("cekilme-ani");
+tl.fromTo("#n1", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.6, transformOrigin: "120px 300px" });
+tl.to("#t1", { opacity: 1, duration: 0.4 }, "-=0.2");
+tl.addLabel("tescil-sona-erme");
+tl.fromTo("#n2", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.6, transformOrigin: "480px 300px" });
+tl.to("#t2", { opacity: 1, duration: 0.4 }, "-=0.2");
+tl.addLabel("serbest-kalir");
+tl.fromTo("#n3", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.6, transformOrigin: "840px 300px" });
+tl.to("#t3", { opacity: 1, duration: 0.4 }, "-=0.2");
+tl.to("#rozet", { opacity: 1, y: -12, duration: 0.6 });
+window.__timelines["ligden-cekilme-sureci"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Ligden Çekilme Süreci" text="[Şimdi süreci görsel olarak izleyelim](#ligden-cekilme-sureci). [Önce kulüp ligden çekilir](#cekilme-ani). [Ardından futbolcunun tescili sona erer](#tescil-sona-erme). [Böylece futbolcu serbest kalır](#serbest-kalir) ve yeni bir kulüple görüşebilir."/>
+
+<item layout="ol" anchor="muvafakatsiz-transfer-adimlari" title="Muvafakatsiz Transfer Mümkün mü?" text="Serbest kalan amatör futbolcunun 2025-2026 sezonunda başka takıma geçiş adımları">
+<item anchor="adim-sorumluluk" title="Kulübün durumunu belgele" text=""/>
+<item anchor="adim-federasyon" title="Federasyondan serbestlik teyidi al" text=""/>
+<item anchor="adim-tescil-donemi" title="Tescil dönemi içinde başvur" text=""/>
+<item anchor="adim-yeni-kulup" title="Yeni kulüple amatör lisans çıkar" text=""/>
+</item>
+<say lang="tr-TR" title="Muvafakatsiz Transfer Mümkün mü?" text="[Bu adımları sırayla ele alalım](#muvafakatsiz-transfer-adimlari). [Birincisi, kulübün ligden çekildiğini belgelemek](#adim-sorumluluk). [İkincisi, federasyondan futbolcunun serbest kaldığına dair teyit almak](#adim-federasyon). [Üçüncüsü, başvuruyu tescil dönemi içinde yapmak](#adim-tescil-donemi). [Dördüncüsü, yeni kulüple amatör lisans çıkarmak](#adim-yeni-kulup). Bu belgeler tamamsa eski kulübün muvafakati aranmaz."/>
+
+<item type="code" anchor="kontrol-listesi" title="Kısa Kontrol Listesi" text="Transfer öncesi kontrol edilmesi gereken maddeler" language="text" filename="kontrol.txt"><![CDATA[
+1. Eski kulüp ligden çekildi mi? Belgesi var mı?
+2. Federasyon tescili serbest bıraktı mı?
+3. Başvuru tescil dönemi içinde mi?
+4. Yeni kulüp amatör lisans çıkardı mı?
+5. Eski kulübün borcu veya itirazı var mı?
+]]></item>
+<say lang="tr-TR" title="Kısa Kontrol Listesi" text="[İşte kısa bir kontrol listesi](#kontrol-listesi). [Birinci maddede](#kontrol-listesi:L1 'Eski kulüp') eski kulübün ligden çekildiğine dair belge aranır. [İkinci maddede](#kontrol-listesi:L2 'Federasyon') federasyonun tescili serbest bırakıp bırakmadığına bakılır. [Üçüncü maddede](#kontrol-listesi:L3 'Başvuru') başvurunun tescil dönemi içinde olması gerekir. [Dördüncü ve beşinci maddelerde](#kontrol-listesi:L4 'Yeni kulüp') yeni kulübün lisansı ve eski kulübün olası itirazı kontrol edilir."/>
+
+<followup prompt="Amatör futbolcunun kulübü ligden çekilirse federasyona hangi belgelerle başvurulmalıdır?"/>
+<followup prompt="Tescil dönemi dışında yapılan amatör transfer başvurusuna ne olur?"/>

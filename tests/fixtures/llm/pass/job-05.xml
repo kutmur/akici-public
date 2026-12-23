@@ -1,0 +1,76 @@
+<!-- model: unknown | date: 2026-12-02 | source: out/jobs explainer.xml (post-normalization) -->
+<item anchor="intro" title="Fenerbahçe – Başakşehir Maç Modeli" text="2026-2027 sezonu için Başakşehir maçında galibiyet olasılığını denetimli öğrenmeyle modellemek"></item>
+<say lang="tr-TR" title="Fenerbahçe – Başakşehir Maç Modeli" text="[Hoş geldiniz](#intro). Bu sunumda 2026-2027 sezonu lig maçlarını dikkate alarak Fenerbahçe'nin Başakşehir maçında galip gelip gelemeyeceğini nasıl modelleyebileceğimizi konuşacağız. Hangi bağımsız değişkenleri modele dahil etmeniz gerektiğini, bu değişkenlerle nasıl bir sonuç üretebileceğinizi ve hangi denetimli öğrenme modelinin doğru seçim olacağını adım adım ele alacağız."/>
+
+<item layout="cards" anchor="degisken-gruplari" title="Bağımsız Değişken Grupları" text="Modelin başarısı için dört ana veri grubu">
+<item anchor="form-degiskenleri" title="Form Değişkenleri" text="Son 5 maçta puan, gol farkı, galibiyet serisi ve rakip kalitesine göre ağırlıklı form endeksi"/>
+<item anchor="hucum-savunma" title="Hücum ve Savunma" text="Maç başına atılan gol, beklenen gol (xG), yenilen gol, xGA ve duran top verimliliği"/>
+<item anchor="kadro-verisi" title="Kadro ve Sakatlık" text="Sakat ve cezalı oyuncu sayısı, kilit oyuncuların oynama durumu, rotasyon yükü ve dinlenme günü"/>
+<item anchor="baglam-degiskenleri" title="Bağlam" text="Ev sahibi avantajı, hakem kart ortalaması, hava koşulları, derbi yoğunluğu ve Avrupa maçı takvimi"/>
+</item>
+<say lang="tr-TR" title="Bağımsız Değişken Grupları" text="[Bağımsız değişken grupları](#degisken-gruplari). Modelin başarılı olması için veriyi dört ana gruba ayırmanızı öneriyorum. Birincisi [form değişkenleri](#form-degiskenleri): son beş maçtaki puan, gol farkı ve galibiyet serisi. İkincisi [hücum ve savunma metrikleri](#hucum-savunma): maç başına atılan gol, beklenen gol, yenilen gol ve duran top verimliliği. Üçüncüsü [kadro verisi](#kadro-verisi): sakat ve cezalı oyuncu sayısı ile kilit oyuncuların durumu. Dördüncüsü ise [bağlam değişkenleri](#baglam-degiskenleri): ev sahibi avantajı, hakem eğilimi, hava koşulları ve maç takvimi yoğunluğu."/>
+
+<item type="scene" anchor="ozellik-muhendisligi" title="Özellik Mühendisliği: Form ve xG" text="Form endeksi ile beklenen gol farkının animasyonlu gösterimi">
+<item anchor="form-endeksi" title="Form endeksi hesaplanır"/>
+<item anchor="xg-farki" title="xG farkı eklenir"/>
+<item anchor="olasilik" title="Galibiyet olasılığına dönüşür"/>
+<![CDATA[
+<div data-composition-id="ozellik-muhendisligi" data-width="960" data-height="540">
+  <div style="position:absolute;left:60px;top:40px;font-size:28px;color:var(--sa)">Form Endeksi</div>
+  <div id="form" style="position:absolute;left:60px;top:90px;font-size:72px;font-weight:700">0.00</div>
+  <div style="position:absolute;left:60px;top:210px;font-size:28px;color:var(--sa)">xG Farkı</div>
+  <div id="xg" style="position:absolute;left:60px;top:260px;font-size:72px;font-weight:700">0.00</div>
+  <svg viewBox="0 0 960 540" width="960" height="540" style="position:absolute;left:0;top:0">
+    <line x1="480" y1="80" x2="480" y2="460" stroke="var(--sa)" stroke-opacity="0.2" stroke-width="2"/>
+    <rect id="bar1" x="540" y="300" width="60" height="0" fill="var(--sa)" rx="6"/>
+    <rect id="bar2" x="640" y="300" width="60" height="0" fill="var(--sa)" rx="6"/>
+    <rect id="bar3" x="740" y="300" width="60" height="0" fill="var(--sa)" rx="6"/>
+  </svg>
+  <div id="prob" style="position:absolute;left:540px;top:120px;font-size:56px;font-weight:700;color:var(--sa)">%0</div>
+  <div style="position:absolute;left:540px;top:200px;font-size:22px">Galibiyet Olasılığı</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const f = { v: 0 }, x = { v: 0 }, p = { v: 0 };
+tl.addLabel("form-endeksi");
+tl.to(f, { v: 1.82, duration: 1, ease: "power2.out", onUpdate: () => $("#form").textContent = f.v.toFixed(2) });
+tl.addLabel("xg-farki");
+tl.to(x, { v: 0.74, duration: 1, ease: "power2.out", onUpdate: () => $("#xg").textContent = x.v.toFixed(2) });
+tl.to("#bar1", { attr: { height: 120, y: 300 }, duration: 0.5 }, "<");
+tl.to("#bar2", { attr: { height: 180, y: 240 }, duration: 0.5 }, "<0.15");
+tl.to("#bar3", { attr: { height: 220, y: 200 }, duration: 0.5 }, "<0.15");
+tl.addLabel("olasilik");
+tl.to(p, { v: 58, duration: 1.2, ease: "power2.out", onUpdate: () => $("#prob").textContent = "%" + Math.round(p.v) });
+window.__timelines["ozellik-muhendisligi"] = tl;
+</script>
+]]></item>
+<say lang="tr-TR" title="Özellik Mühendisliği: Form ve xG" text="[Özellik mühendisliği](#ozellik-muhendisligi). Ham veriyi doğrudan modele vermek yerine anlamlı özelliklere dönüştürmek gerekir. Önce [form endeksi](#form-endeksi) hesaplanır: son beş maçın rakip kalitesine göre ağırlıklandırılmış puan ortalaması. Ardından [xG farkı](#xg-farki) eklenir; yani Fenerbahçe'nin beklenen golü ile Başakşehir'in beklenen golü arasındaki fark. Bu iki özellik birlikte [galibiyet olasılığına](#olasilik) dönüşür ve modelin çıktısı bu olasılık olur."/>
+
+<item layout="ol" anchor="model-secimi" title="Denetimli Öğrenme Modeli Seçimi" text="Sıralı ve doğru bir yaklaşım">
+<item anchor="lojistik-regresyon" title="Lojistik Regresyon" text=""/>
+<item anchor="gradyan-artirma" title="Gradyan Artırma (XGBoost / LightGBM)" text=""/>
+<item anchor="kalibrasyon" title="Olasılık Kalibrasyonu" text=""/>
+<item anchor="dogrulama" title="Zaman Serisi Çapraz Doğrulama" text=""/>
+</item>
+<say lang="tr-TR" title="Denetimli Öğrenme Modeli Seçimi" text="[Model seçimi](#model-secimi). Bu problemde hedef değişken galibiyet ya da galibiyet değil şeklinde ikili olduğu için sınıflandırma yapıyoruz. İlk adım [lojistik regresyon](#lojistik-regresyon): yorumlanabilir bir başlangıç modeli ve katsayılarla değişken etkisini görmenizi sağlar. İkinci adım [gradyan artırma](#gradyan-artirma), yani XGBoost veya LightGBM; doğrusal olmayan etkileşimleri yakalar ve genelde daha yüksek doğruluk verir. Üçüncü adım [olasılık kalibrasyonu](#kalibrasyon), çünkü size yüzde elli sekiz gibi gerçekçi bir olasılık lazım. Son adım ise [zaman serisi çapraz doğrulama](#dogrulama); geçmiş maçlarla eğitip gelecek maçı test ederek veri sızıntısını önlersiniz."/>
+
+<item type="code" anchor="ornek-kod" title="Örnek Model Kodu" text="Lojistik regresyon ile galibiyet olasılığı tahmini" language="python" filename="model.py"><![CDATA[
+import pandas as pd
+from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import StandardScaler
+
+X = df[["form_endeksi", "xg_farki", "sakat_sayisi", "ev_sahibi"]]
+y = df["galibiyet"]
+
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+model = LogisticRegression(max_iter=1000)
+model.fit(X_scaled, y)
+
+olasilik = model.predict_proba(X_scaled)[:, 1]
+]]></item>
+<say lang="tr-TR" title="Örnek Model Kodu" text="[Örnek model kodu](#ornek-kod). Burada dört temel değişkeni seçiyoruz: [form endeksi, xG farkı, sakat sayısı ve ev sahibi göstergesi](#ornek-kod:L5 'X = df'). Önce [standart ölçekleme](#ornek-kod:L8 'scaler = StandardScaler()') yapıyoruz çünkü değişkenlerin birimleri farklı. Sonra [lojistik regresyon modelini eğitiyoruz](#ornek-kod:L11 'model = LogisticRegression(max_iter=1000)'). Son satırda ise [tahmin edilen galibiyet olasılığını alıyoruz](#ornek-kod:L14 'olasilik = model.predict_proba'). Bu çıktı, Başakşehir maçı için size doğrudan bir olasılık değeri verir."/>
+
+<followup prompt="Form endeksi ve xG farkı dışında hangi gizli değişkenler modelin doğruluğunu en çok artırır?"/>
+<followup prompt="Az sayıda maç verisiyle aşırı öğrenmeyi önlemek için hangi düzenlileştirme ve örnekleme teknikleri kullanılmalı?"/>
