@@ -62,7 +62,7 @@
     "@sentry/node": "^11.26.0",
     "@sentry/react": "^11.26.0",
     "@tailwindcss/vite": "4.3.5",
-    "@vitejs/plugin-react": "4.7.0",
+    "@vitejs/plugin-react": "6.3.1",
     "d3-scale": "4.0.3",
     "d3-shape": "3.2.1",
     "dotenv": "^16.4.7",
